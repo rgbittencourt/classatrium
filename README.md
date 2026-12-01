@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.6.0
+**Versão:** 0.7.0
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -61,6 +61,7 @@ ramificação `main`. O endereço oficial de homologação é:
 - [`tokens/`](tokens/) — cores e tipografia;
 - [`LEIA-ME.md`](LEIA-ME.md) — manual oficial de aplicação da marca;
 - [`docs/arquitetura.md`](docs/arquitetura.md) — arquitetura inicial do portal.
+- [`docs/padrao-visual.md`](docs/padrao-visual.md) — padrão obrigatório de cabeçalho e rodapé do Ecossistema Class.
 
 ## Preservação da marca
 

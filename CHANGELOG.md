@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.7.0] - 2026-12-01
+
+### Alterado
+
+- cabeçalho passa a seguir o padrão visual do ClassAuthor;
+- marca positiva sobre fundo branco, barra fina e ações compactas;
+- perfil antecede o indicador discreto de estado;
+- padrão de cabeçalho e rodapé documentado como regra do Ecossistema Class.
+
 ## [0.6.0] - 2026-12-01
 
 ### Alterado

@@ -13,7 +13,7 @@ test("catálogo tem slugs únicos e estados conhecidos", () => {
 test("página identifica claramente o modo demonstrativo", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /Homologação · dados demonstrativos/);
-  assert.match(html, /v0\.6\.0/);
+  assert.match(html, /v0\.7\.0/);
   assert.doesNotMatch(html, /password|api[_-]?key|secret/i);
 });
 
@@ -27,11 +27,11 @@ test("integração guarda conexão somente na sessão e não contém credenciais
   assert.doesNotMatch(client, /test-owner-token|Bearer\s+[A-Za-z0-9_-]{16,}/);
 });
 
-test("rodapé e pacote apresentam a versão semântica 0.6.0", () => {
+test("rodapé e pacote apresentam a versão semântica 0.7.0", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.match(html, /v0\.6\.0/);
-  assert.equal(pkg.version, "0.6.0");
+  assert.match(html, /v0\.7\.0/);
+  assert.equal(pkg.version, "0.7.0");
 });
 
 test("cartões e rodapé usam as marcas oficiais", () => {
@@ -42,4 +42,13 @@ test("cartões e rodapé usam as marcas oficiais", () => {
   assert.match(html, /ifsc-institutional-mark\.png/);
   assert.match(html, /inovalab-symbol\.png/);
   assert.match(html, /Class<em class="studio-footer-app">Atrium<\/em>/);
+});
+
+test("cabeçalho segue o padrão positivo do ClassAuthor", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../session.css", import.meta.url), "utf8");
+  assert.match(html, /classatrium-logo-horizontal\.svg/);
+  assert.doesNotMatch(html, /classatrium-logo-horizontal-negativo\.svg/);
+  assert.match(css, /background: rgba\(255,255,255,\.98\)/);
+  assert.match(css, /border-bottom: 1px solid #c6ad76/);
 });
