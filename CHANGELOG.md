@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.5.1] - 2026-12-01
+
+### Corrigido
+
+- inclusão da folha de estilos da sessão no pacote publicado pelo GitHub Pages.
+
 ## [0.5.0] - 2026-12-01
 
 ### Adicionado
