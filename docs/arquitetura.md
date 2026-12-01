@@ -1,0 +1,29 @@
+# Arquitetura inicial do ClassAtrium
+
+## Responsabilidade
+
+O ClassAtrium é o portal de descoberta e entrada. Ele não decide permissões por conta própria e não guarda senhas institucionais.
+
+## Fluxo previsto
+
+1. a pessoa chega ao ClassAtrium;
+2. um provedor confiável autentica sua identidade;
+3. o ClassClavis resolve o vínculo pseudonimizado;
+4. o ClassClavis calcula as concessões válidas;
+5. o ClassAtrium apresenta apenas as ferramentas e recursos autorizados;
+6. ao abrir uma ferramenta, uma concessão curta acompanha a navegação.
+
+## Limites entre ferramentas
+
+- **ClassClavis:** identidade, papéis, licenças, concessões e auditoria;
+- **ClassPuente:** integração operacional com Moodle e LTI;
+- **ClassAtrium:** experiência de entrada e descoberta;
+- **ferramentas Class:** execução da funcionalidade autorizada.
+
+## Privacidade
+
+O portal não deve receber textos de anotações, respostas avaliativas ou conteúdo privado. Deve trabalhar apenas com identidade mínima, nomes das ferramentas, escopos autorizados e metadados necessários à navegação.
+
+## Estado da versão 0.1.0
+
+Esta versão contém apenas a marca oficial e o contrato arquitetural inicial. A interface funcional e a integração com ClassClavis serão desenvolvidas em versões posteriores.

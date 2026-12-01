@@ -1,0 +1,28 @@
+/* ClassAtrium · tokens da família Class */
+:root {
+  /* cores da marca */
+  --class-marinho: #14213D;      /* janela, caixilhos e cortinas; texto principal; "Class" */
+  --class-coral: #E76F51;        /* o usuário / o ponto ativo, e só ele */
+  --class-coral-texto: #BF4C34;  /* "Atrium" e links sobre fundo claro */
+  --class-amarelo: #F4B942;      /* a luz que entra pela janela */
+  --class-creme: #FFF8ED;        /* dobras e amarrações; fundo do ícone */
+  --class-papel: #FBF6EC;        /* fundo de página */
+  --class-borda: #E5DCCB;        /* bordas e divisórias */
+  --class-texto-2: #4A5263;      /* texto secundário */
+
+  /* tipografia */
+  --class-fonte-sans: "DM Sans", Inter, system-ui, sans-serif;
+  --class-fonte-serif: Newsreader, Georgia, serif;
+  --class-fonte-mono: "DM Mono", ui-monospace, monospace;
+  --class-subtitulo-espaco: 0.24em;
+}
+
+/* Logotipo em texto (opcional):
+   <span class="ca-wordmark"><b>Class</b><i>Atrium</i></span>
+   <span class="ca-subtitulo">Portal do Ecossistema Class</span> */
+.ca-wordmark { font-size: 2rem; line-height: 1; white-space: nowrap; }
+.ca-wordmark b { font-family: var(--class-fonte-sans); font-weight: 800; letter-spacing: -0.04em; color: var(--class-marinho); }
+.ca-wordmark i { font-family: var(--class-fonte-serif); font-style: italic; font-weight: 400; color: var(--class-coral-texto); }
+.ca-subtitulo { font-family: var(--class-fonte-mono); font-size: 0.75rem; letter-spacing: var(--class-subtitulo-espaco); text-transform: uppercase; color: var(--class-marinho); }
+.negativo .ca-wordmark b, .negativo .ca-subtitulo { color: var(--class-creme); }
+.negativo .ca-wordmark i { color: var(--class-coral); }

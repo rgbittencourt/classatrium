@@ -1,0 +1,7 @@
+{
+  "name": "@ecossistema-class/classatrium",
+  "version": "0.1.0",
+  "description": "Portal de entrada do Ecossistema Digital de Aprendizagem Class.",
+  "private": true,
+  "license": "LicenseRef-Class-Source-Available-NoDerivatives-NoSale-1.0"
+}
