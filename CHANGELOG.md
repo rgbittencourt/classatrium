@@ -2,6 +2,17 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.10.0] - 2026-12-01
+
+### Adicionado
+
+- links funcionais de homologação para ClassAuthor, ClassAtelier, ClassAcervo, ClassPuente, ClassNotlibro e ClassSaga;
+- acesso técnico ao repositório do ClassClavis enquanto sua interface administrativa pública permanece em implantação.
+
+### Alterado
+
+- versões do ClassAcervo, ClassPuente e ClassNotlibro sincronizadas após a adoção do padrão visual ClassAuthor.
+
 ## [0.9.1] - 2026-12-01
 
 ### Corrigido
