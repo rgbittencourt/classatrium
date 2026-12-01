@@ -1,6 +1,6 @@
 {
   "name": "@ecossistema-class/classatrium",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Portal de entrada do Ecossistema Digital de Aprendizagem Class.",
   "private": true,
   "type": "module",

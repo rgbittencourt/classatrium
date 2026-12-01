@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.6.0] - 2026-12-01
+
+### Alterado
+
+- cartões passam a usar os logotipos oficiais das nove aplicações;
+- cabeçalho corrige a sobreposição entre estado e perfil;
+- rodapé institucional adota a mesma composição profissional do ClassSaga;
+- pacote do GitHub Pages passa a incluir os ativos oficiais compartilhados.
+
 ## [0.5.2] - 2026-12-01
 
 ### Corrigido

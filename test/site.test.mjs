@@ -1,18 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 test("catálogo tem slugs únicos e estados conhecidos", () => {
   const apps = JSON.parse(readFileSync(new URL("../data/apps.json", import.meta.url), "utf8"));
   assert.equal(apps.length, 9);
   assert.equal(new Set(apps.map((app) => app.slug)).size, apps.length);
   assert.equal(apps.every((app) => ["available", "pilot", "planned"].includes(app.status)), true);
+  assert.equal(apps.every((app) => existsSync(new URL(`../${app.logo.replace(/^\.\//, "")}`, import.meta.url))), true);
 });
 
 test("página identifica claramente o modo demonstrativo", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /Homologação · dados demonstrativos/);
-  assert.match(html, /ClassAtrium v0\.5\.2/);
+  assert.match(html, /v0\.6\.0/);
   assert.doesNotMatch(html, /password|api[_-]?key|secret/i);
 });
 
@@ -26,9 +27,19 @@ test("integração guarda conexão somente na sessão e não contém credenciais
   assert.doesNotMatch(client, /test-owner-token|Bearer\s+[A-Za-z0-9_-]{16,}/);
 });
 
-test("rodapé e pacote apresentam a versão semântica 0.5.2", () => {
+test("rodapé e pacote apresentam a versão semântica 0.6.0", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.match(html, /ClassAtrium v0\.5\.2/);
-  assert.equal(pkg.version, "0.5.2");
+  assert.match(html, /v0\.6\.0/);
+  assert.equal(pkg.version, "0.6.0");
+});
+
+test("cartões e rodapé usam as marcas oficiais", () => {
+  const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  assert.match(app, /class="tool-logo"/);
+  assert.doesNotMatch(app, /class="tool-mark"/);
+  assert.match(html, /ifsc-institutional-mark\.png/);
+  assert.match(html, /inovalab-symbol\.png/);
+  assert.match(html, /Class<em class="studio-footer-app">Atrium<\/em>/);
 });

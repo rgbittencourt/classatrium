@@ -21,8 +21,8 @@ function render() {
   grid.innerHTML = visible.map((app) => `
     <article class="tool-card">
       <div>
-        <div class="tool-card__top"><span class="tool-mark" aria-hidden="true">${escapeHtml(app.name.replace("Class", "").slice(0, 1))}</span><span class="status ${escapeHtml(app.status)}">${escapeHtml(statusLabels[app.status] || app.status)}</span></div>
-        <h3>${escapeHtml(app.name)}</h3><p>${escapeHtml(app.description)}</p>
+        <div class="tool-card__top"><img class="tool-logo" src="${escapeHtml(app.logo)}" alt="${escapeHtml(app.name)}"><span class="status ${escapeHtml(app.status)}">${escapeHtml(statusLabels[app.status] || app.status)}</span></div>
+        <p>${escapeHtml(app.description)}</p>
       </div>
       <div class="tool-card__footer"><span class="category">${escapeHtml(categoryLabels[app.category] || app.category)}</span>${renderAction(app)}</div>
     </article>`).join("");

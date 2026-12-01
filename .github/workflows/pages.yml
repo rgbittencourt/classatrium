@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css session.css site.webmanifest _site/
-          cp -r data src svg web tokens _site/
+          cp -r assets data src svg web tokens _site/
 
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
