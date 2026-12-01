@@ -2,6 +2,16 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.5.0] - 2026-12-01
+
+### Adicionado
+
+- integração remota validada com o ClassClavis em Cloudflare Workers;
+- indicação do prazo da concessão temporária;
+- encerramento manual da sessão autorizada;
+- limpeza automática de concessões expiradas;
+- exigência de HTTPS fora do desenvolvimento local.
+
 ## [0.4.0] - 2026-12-01
 
 ### Segurança

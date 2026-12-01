@@ -1,0 +1,10 @@
+.identity-card__exit {
+  justify-self: start;
+  margin-top: 5px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--class-coral-texto);
+  font: 700 .68rem var(--class-fonte-sans);
+  cursor: pointer;
+}

@@ -1,4 +1,4 @@
-import { createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
+import { clearClassClavisConnection, createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
 
 const categoryLabels = { authoring: "Autoria", learning: "Aprendizagem", management: "Gestão", reports: "Relatórios" };
 const statusLabels = { available: "Disponível", pilot: "Piloto", planned: "Em preparação" };
@@ -44,7 +44,18 @@ function renderIdentity(portal) {
   document.querySelector("#profile-role").textContent = portal.user.role;
   document.querySelector("#identity-context").textContent = [portal.user.institutionName, portal.user.campusName].filter(Boolean).join(" · ") || portal.user.role;
   document.querySelector(".avatar").textContent = portal.user.displayName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
+  const sessionContext = document.querySelector("#session-context");
+  const disconnect = document.querySelector("#disconnect-clavis");
+  if (live && portal.connectionExpiresAt) {
+    sessionContext.textContent = `Acesso temporário até ${new Date(portal.connectionExpiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+    disconnect.classList.remove("hidden");
+  }
 }
+
+document.querySelector("#disconnect-clavis").addEventListener("click", () => {
+  clearClassClavisConnection();
+  globalThis.location.reload();
+});
 
 document.querySelectorAll("#filters button").forEach((button) => button.addEventListener("click", () => {
   selectedFilter = button.dataset.filter;
@@ -60,5 +71,6 @@ try {
   renderIdentity(portal);
   render();
 } catch (error) {
-  grid.innerHTML = `<p class="empty">Não foi possível validar o acesso no ClassClavis. Reabra o link de homologação ou use o portal sem conexão configurada.</p>`;
+  const expired = error?.message === "classclavis_grant_expired";
+  grid.innerHTML = `<p class="empty">${expired ? "Seu acesso temporário expirou. Reabra o ClassAtrium pelo ClassClavis." : "Não foi possível validar o acesso no ClassClavis. Reabra o link de homologação ou use o portal sem conexão configurada."}</p>`;
 }

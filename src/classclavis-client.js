@@ -1,29 +1,60 @@
 const API_KEY = "classatrium_classclavis_api";
 const GRANT_KEY = "classatrium_classclavis_grant";
 
-export function importClassClavisConnection(location = globalThis.location, storage = globalThis.sessionStorage) {
+function grantPayload(grant) {
+  try {
+    const encoded = grant.split(".")[1];
+    if (!encoded) return null;
+    const normalized = encoded.replace(/-/g, "+").replace(/_/g, "/");
+    const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, "=");
+    return JSON.parse(globalThis.atob(padded));
+  } catch {
+    return null;
+  }
+}
+
+export function connectionExpiresAt(grant) {
+  const payload = grantPayload(grant);
+  if (!payload?.exp) return null;
+  const value = typeof payload.exp === "number" ? payload.exp * 1000 : Date.parse(payload.exp);
+  return Number.isFinite(value) ? new Date(value) : null;
+}
+
+export function clearClassClavisConnection(storage = globalThis.sessionStorage) {
+  storage?.removeItem(API_KEY);
+  storage?.removeItem(GRANT_KEY);
+}
+
+export function importClassClavisConnection(location = globalThis.location, storage = globalThis.sessionStorage, browserHistory = globalThis.history) {
   const params = new URLSearchParams(location.hash.replace(/^#/, ""));
   const apiBase = params.get("clavis");
   const grant = params.get("grant");
   if (!apiBase && !grant) return false;
   if (!apiBase || !grant) throw new Error("incomplete_classclavis_connection");
   const parsed = new URL(apiBase);
-  if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error("invalid_classclavis_url");
+  const localHttp = parsed.protocol === "http:" && ["127.0.0.1", "localhost"].includes(parsed.hostname);
+  if (parsed.protocol !== "https:" && !localHttp) throw new Error("invalid_classclavis_url");
   storage.setItem(API_KEY, parsed.href.replace(/\/$/, ""));
   storage.setItem(GRANT_KEY, grant);
-  history.replaceState(null, "", `${location.pathname}${location.search}`);
+  browserHistory?.replaceState(null, "", `${location.pathname}${location.search}`);
   return true;
 }
 
 export function createClassClavisClient({
   apiBase = globalThis.sessionStorage?.getItem(API_KEY) || "",
   accessToken = globalThis.sessionStorage?.getItem(GRANT_KEY) || "",
+  storage = globalThis.sessionStorage,
   fixtureUrl = "./data/apps.json"
 } = {}) {
   return {
     async getPortal() {
       if (apiBase) {
         if (!accessToken) throw new Error("classclavis_grant_missing");
+        const expiresAt = connectionExpiresAt(accessToken);
+        if (!expiresAt || expiresAt <= new Date()) {
+          clearClassClavisConnection(storage);
+          throw new Error("classclavis_grant_expired");
+        }
         const [catalogResponse, portalResponse] = await Promise.all([
           fetch(fixtureUrl),
           fetch(`${apiBase.replace(/\/$/, "")}/me/apps`, {
@@ -37,6 +68,7 @@ export function createClassClavisClient({
         const details = new Map(catalog.map((app) => [app.slug, app]));
         return {
           ...portal,
+          connectionExpiresAt: expiresAt.toISOString(),
           applications: portal.applications.map((app) => ({
             ...details.get(app.slug),
             ...app,

@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.4.0
+**Versão:** 0.5.0
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -19,7 +19,7 @@ O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem C
 - arquitetura inicial da integração com ClassClavis;
 - preservação dos créditos e da licença do Ecossistema Class.
 
-O portal usa somente dados demonstrativos nesta versão. Nenhum login, licença ou dado pessoal real é processado.
+Sem uma concessão válida, o portal usa somente dados demonstrativos. Na homologação integrada, recebe do ClassClavis apenas a identidade mínima e o catálogo autorizado; o segredo administrativo nunca chega ao navegador.
 
 ## Executar localmente
 
@@ -32,7 +32,7 @@ O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a f
 
 ### Homologação integrada com o ClassClavis
 
-1. inicie o ClassClavis v0.9.0 em `127.0.0.1:4174`;
+1. inicie o ClassClavis v0.11.1 em `127.0.0.1:4174` ou use a API Cloudflare de homologação;
 2. emita uma licença individual para o proprietário no painel local;
 3. inicie o ClassAtrium em `127.0.0.1:4180`;
 4. clique em **Abrir ClassAtrium** no cabeçalho do ClassClavis.
@@ -41,6 +41,10 @@ O ClassClavis emite uma concessão exclusiva para o portal, válida por dez
 minutos. O fragmento é apagado imediatamente e a conexão permanece somente em
 `sessionStorage`. O token administrativo nunca chega ao ClassAtrium e nenhuma
 credencial é gravada no repositório ou em armazenamento persistente.
+
+A integração remota foi validada em 1º de dezembro de 2026 com a API
+`classclavis-homologacao` no plano gratuito da Cloudflare. A concessão expirada
+é rejeitada e removida da sessão; o usuário também pode encerrá-la manualmente.
 
 ## Publicação
 
