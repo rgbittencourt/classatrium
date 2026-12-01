@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.10.2] - 2026-12-01
+
+### Alterado
+
+- catálogo sincronizado com ClassAcervo 1.7.1, ClassPuente 0.9.1, ClassNotlibro 0.4.1 e ClassClavis 0.13.1.
+
 ## [0.10.1] - 2026-12-01
 
 ### Corrigido
