@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.9.1] - 2026-12-01
+
+### Corrigido
+
+- catálogo do ClassAtrium sincronizado com o ClassClavis v0.12.0 após a adoção do padrão visual ClassAuthor.
+
 ## [0.9.0] - 2026-12-01
 
 ### Adicionado

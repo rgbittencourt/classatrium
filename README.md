@@ -32,7 +32,7 @@ O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a f
 
 ### Homologação integrada com o ClassClavis
 
-1. inicie o ClassClavis v0.11.1 em `127.0.0.1:4174` ou use a API Cloudflare de homologação;
+1. inicie o ClassClavis v0.12.0 em `127.0.0.1:4174` ou use a API Cloudflare de homologação;
 2. emita uma licença individual para o proprietário no painel local;
 3. inicie o ClassAtrium em `127.0.0.1:4180`;
 4. clique em **Abrir ClassAtrium** no cabeçalho do ClassClavis.
