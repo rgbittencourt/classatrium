@@ -23,6 +23,7 @@ function render() {
       <div>
         <div class="tool-card__top"><div class="tool-identity"><img class="tool-identity__icon" src="${escapeHtml(app.icon)}" alt=""><span class="tool-identity__copy"><strong><b>Class</b><i>${escapeHtml(app.name.replace(/^Class/, ""))}</i></strong><small>${escapeHtml(app.subtitle)}</small></span></div><span class="status ${escapeHtml(app.status)}">${escapeHtml(statusLabels[app.status] || app.status)}</span></div>
         <p>${escapeHtml(app.description)}</p>
+        <div class="tool-card__resources"><span class="app-version" title="Versão semântica">v${escapeHtml(app.version)}</span>${app.manualUrl ? `<a class="manual-link" href="${escapeHtml(app.manualUrl)}" target="_blank" rel="noreferrer">Manual ↗</a>` : `<span class="manual-link is-pending">Manual em preparação</span>`}</div>
       </div>
       <div class="tool-card__footer"><span class="category">${escapeHtml(categoryLabels[app.category] || app.category)}</span>${renderAction(app)}</div>
     </article>`).join("");

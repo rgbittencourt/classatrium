@@ -213,3 +213,7 @@ body .site-footer {
   .studio-footer-meta { grid-column: 1/-1; padding-left: 0; border-left: 0; font-size: 9px; gap: 2px 6px; }
   .site-footer .studio-footer-meta > span { text-align: center; }
 }
+
+.complete-manual{min-height:34px;display:inline-flex;align-items:center;padding:0 11px;border:1px solid #dce2e8;border-radius:6px;background:#fff;color:#14213d;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap}.complete-manual:hover{border-color:#14213d;background:#f7f8fa}.complete-manual:focus-visible,.manual-link:focus-visible{outline:3px solid rgba(231,111,81,.28);outline-offset:2px}
+.tool-card__resources{display:flex;align-items:center;gap:10px;margin-top:15px}.app-version{padding:4px 7px;border-radius:4px;background:#f1f3f6;color:#526176;font:500 10px/1.2 var(--class-fonte-mono)}.manual-link{color:#14213d;font-size:11px;font-weight:700;text-decoration:none;text-underline-offset:3px}.manual-link:hover{text-decoration:underline}.manual-link.is-pending{color:#8b95a3;font-weight:500}
+@media(max-width:900px){.complete-manual{display:none}}

@@ -2,6 +2,16 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.9.0] - 2026-12-01
+
+### Adicionado
+
+- versão semântica visível em todos os cartões de ferramentas;
+- acesso ao manual específico de cada aplicação disponível ou em piloto;
+- indicação explícita quando um manual ainda está em preparação;
+- botão para o Manual Completo do Ecossistema Class no cabeçalho;
+- validação automatizada do formato semântico das versões do catálogo.
+
 ## [0.8.0] - 2026-12-01
 
 ### Alterado
