@@ -1,4 +1,4 @@
-import { createClassClavisClient } from "./classclavis-client.js";
+import { createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
 
 const categoryLabels = { authoring: "Autoria", learning: "Aprendizagem", management: "Gestão", reports: "Relatórios" };
 const statusLabels = { available: "Disponível", pilot: "Piloto", planned: "Em preparação" };
@@ -7,6 +7,10 @@ const empty = document.querySelector("#empty-tools");
 const search = document.querySelector("#tool-search");
 let applications = [];
 let selectedFilter = "all";
+
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
+})[character]);
 
 function render() {
   const query = search.value.trim().toLocaleLowerCase("pt-BR");
@@ -17,12 +21,29 @@ function render() {
   grid.innerHTML = visible.map((app) => `
     <article class="tool-card">
       <div>
-        <div class="tool-card__top"><span class="tool-mark" aria-hidden="true">${app.name.replace("Class", "").slice(0, 1)}</span><span class="status ${app.status}">${statusLabels[app.status]}</span></div>
-        <h3>${app.name}</h3><p>${app.description}</p>
+        <div class="tool-card__top"><span class="tool-mark" aria-hidden="true">${escapeHtml(app.name.replace("Class", "").slice(0, 1))}</span><span class="status ${escapeHtml(app.status)}">${escapeHtml(statusLabels[app.status] || app.status)}</span></div>
+        <h3>${escapeHtml(app.name)}</h3><p>${escapeHtml(app.description)}</p>
       </div>
-      <div class="tool-card__footer"><span class="category">${categoryLabels[app.category]}</span><span class="card-action">${app.status === "available" ? "Acesso preparado →" : "Conhecer em breve"}</span></div>
+      <div class="tool-card__footer"><span class="category">${escapeHtml(categoryLabels[app.category] || app.category)}</span>${renderAction(app)}</div>
     </article>`).join("");
   empty.classList.toggle("hidden", visible.length > 0);
+}
+
+function renderAction(app) {
+  if (app.launchUrl && /^https:\/\//.test(app.launchUrl)) {
+    return `<a class="card-action" href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noreferrer">Abrir ferramenta ↗</a>`;
+  }
+  return `<span class="card-action">${app.status === "available" ? "Acesso autorizado" : "Acesso piloto"}</span>`;
+}
+
+function renderIdentity(portal) {
+  const live = portal.mode === "licensed-homologation";
+  document.querySelector("#mode-label").textContent = live ? "Homologação · acesso pelo ClassClavis" : "Homologação · dados demonstrativos";
+  document.querySelector("#identity-kind").textContent = live ? "IDENTIDADE AUTORIZADA PELO CLASSCLAVIS" : "IDENTIDADE DE DEMONSTRAÇÃO";
+  document.querySelectorAll("[data-user-name]").forEach((element) => { element.textContent = portal.user.displayName; });
+  document.querySelector("#profile-role").textContent = portal.user.role;
+  document.querySelector("#identity-context").textContent = [portal.user.institutionName, portal.user.campusName].filter(Boolean).join(" · ") || portal.user.role;
+  document.querySelector(".avatar").textContent = portal.user.displayName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 }
 
 document.querySelectorAll("#filters button").forEach((button) => button.addEventListener("click", () => {
@@ -33,9 +54,11 @@ document.querySelectorAll("#filters button").forEach((button) => button.addEvent
 search.addEventListener("input", render);
 
 try {
+  importClassClavisConnection();
   const portal = await createClassClavisClient().getPortal();
   applications = portal.applications;
+  renderIdentity(portal);
   render();
-} catch {
-  grid.innerHTML = '<p class="empty">Não foi possível carregar o catálogo demonstrativo.</p>';
+} catch (error) {
+  grid.innerHTML = `<p class="empty">Não foi possível validar o acesso no ClassClavis. Reabra o link de homologação ou use o portal sem conexão configurada.</p>`;
 }

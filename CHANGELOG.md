@@ -2,6 +2,16 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.3.0] - 2026-12-01
+
+### Adicionado
+
+- consumo da projeção licenciada `GET /me/apps` do ClassClavis;
+- conexão local efêmera por fragmento e `sessionStorage`;
+- identidade e modo de acesso atualizados dinamicamente;
+- enriquecimento seguro do catálogo autorizado;
+- abertura de ferramentas apenas quando há URL HTTPS concedida.
+
 ## [0.2.0] - 2026-12-01
 
 ### Adicionado

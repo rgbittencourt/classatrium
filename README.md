@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.2.0
+**Versão:** 0.3.0
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -29,6 +29,18 @@ npm start
 ```
 
 O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a fronteira da futura integração. Sem uma API configurada, carrega exclusivamente o catálogo demonstrativo.
+
+### Homologação integrada com o ClassClavis
+
+1. inicie o ClassClavis v0.8.0 em `127.0.0.1:4174`;
+2. emita uma licença individual para o proprietário no painel local;
+3. inicie o ClassAtrium em `127.0.0.1:4180`;
+4. abra o portal uma única vez com o fragmento
+   `#clavis=http://127.0.0.1:4174/api/v1&token=TOKEN_TEMPORARIO`.
+
+O fragmento é apagado imediatamente e a conexão permanece somente em
+`sessionStorage`, durante aquela sessão. O token nunca é gravado no repositório,
+no catálogo ou em armazenamento persistente.
 
 ## Publicação
 
