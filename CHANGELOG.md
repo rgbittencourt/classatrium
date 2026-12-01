@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.10.1] - 2026-12-01
+
+### Corrigido
+
+- cartão do ClassClavis passa a abrir a interface publicada, não o repositório GitHub;
+- catálogo sincronizado com o ClassClavis v0.13.0.
+
 ## [0.10.0] - 2026-12-01
 
 ### Adicionado
