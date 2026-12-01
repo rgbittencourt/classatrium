@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.7.2] - 2026-12-01
+
+### Corrigido
+
+- favicon passa a usar o ícone oficial quadrado, com cantos arredondados e fundo claro;
+- referências do navegador recebem versão para invalidar o favicon antigo em cache.
+
 ## [0.7.1] - 2026-12-01
 
 ### Corrigido
