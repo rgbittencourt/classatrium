@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.7.1] - 2026-12-01
+
+### Corrigido
+
+- ampliação da marca completa no cabeçalho para melhorar a leitura do nome e do subtítulo.
+
 ## [0.7.0] - 2026-12-01
 
 ### Alterado
