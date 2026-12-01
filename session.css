@@ -11,13 +11,18 @@
 
 body {
   padding-bottom: 58px;
+  background: #f4f5f6;
+  color: #27384c;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
 }
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: 76px;
+  height: 68px;
   border-bottom: 1px solid #c6ad76;
   background: rgba(255,255,255,.98);
   box-shadow: 0 5px 18px rgba(20,33,61,.07);
@@ -28,15 +33,42 @@ body {
   display: grid;
   grid-template-columns: minmax(230px, 1fr) auto;
   width: min(1220px, calc(100% - 40px));
-  height: 76px;
+  height: 68px;
 }
 
-.brand img {
-  width: 260px;
-  height: 68px;
-  object-fit: contain;
-  object-position: left center;
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #14213d; text-decoration: none; }
+.brand__icon { display: block; width: 38px; height: 38px; flex: 0 0 38px; object-fit: contain; }
+.brand__identity { display: flex; flex-direction: column; min-width: 0; line-height: 1; }
+.brand__wordmark { white-space: nowrap; font-size: 22px; line-height: 1; }
+.brand__wordmark b { color: #14213d; font-family: Inter,"Segoe UI",Arial,sans-serif; font-weight: 800; letter-spacing: -.045em; }
+.brand__wordmark i { color: #bf4c34; font-family: Georgia,"Times New Roman",serif; font-weight: 400; font-style: italic; letter-spacing: -.02em; }
+.brand__identity small { margin-top: 4px; color: #7e8998; font-size: 9px; line-height: 1; }
+
+.hero h1, .portal h2, .journey h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
 }
+.hero h1 { font-size: clamp(42px,5vw,70px); line-height: .98; letter-spacing: -.045em; }
+.hero h1 em { font-family: inherit; }
+.hero__copy > p:last-child { color: #657084; font-size: 17px; line-height: 1.6; }
+.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .13em; }
+.identity-card,.tool-card,.journey { background: #fff; border-color: #dfe4ea; box-shadow: none; }
+.identity-card { border-radius: 8px; }
+.tool-card { min-height: 230px; border-radius: 8px; }
+.tool-card:hover { box-shadow: 0 8px 24px rgba(20,33,61,.08); }
+.tool-card p { color: #657084; font-size: 13px; line-height: 1.55; }
+.portal h2,.journey h2 { font-size: 34px; line-height: 1.05; }
+.search { border-color: #dfe4ea; border-radius: 6px; background: #fff; }
+.filters button { border-color: #dfe4ea; font-size: 11px; }
+
+.tool-card__top { min-height: 52px; }
+.tool-identity { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.tool-identity__icon { width: 38px; height: 38px; flex: 0 0 38px; object-fit: contain; }
+.tool-identity__copy { display: flex; min-width: 0; flex-direction: column; line-height: 1; }
+.tool-identity__copy strong { white-space: nowrap; font-size: 20px; line-height: 1; }
+.tool-identity__copy strong b { color: #14213d; font-family: Inter,"Segoe UI",Arial,sans-serif; font-weight: 800; letter-spacing: -.045em; }
+.tool-identity__copy strong i { color: #bf4c34; font-family: Georgia,"Times New Roman",serif; font-weight: 400; font-style: italic; letter-spacing: -.02em; }
+.tool-identity__copy small { margin-top: 5px; overflow: hidden; color: #657084; font-size: 10px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 
 .topbar__actions {
   min-width: 0;
@@ -165,7 +197,9 @@ body .site-footer {
 @media (max-width: 620px) {
   .topbar { height: 60px; }
   .topbar__inner { height: 60px; }
-  .brand img { width: 170px; height: 48px; }
+  .brand__icon { width: 34px; height: 34px; flex-basis: 34px; }
+  .brand__wordmark { font-size: 20px; }
+  .brand__identity small { font-size: 8px; }
   .studio-footer-line { display: grid; grid-template-columns: minmax(0,1fr) auto; column-gap: 8px; row-gap: 3px; }
   .studio-footer-institution { grid-column: 1/-1; justify-content: center; gap: 5px; }
   .site-footer .studio-footer-institution > span { font-size: 9px; text-align: center; }

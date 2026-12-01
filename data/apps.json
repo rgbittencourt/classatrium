@@ -1,11 +1,11 @@
 [
-  {"slug":"classauthor","name":"ClassAuthor","logo":"./assets/apps/classauthor-logo.svg","description":"Planejamento e autoria pedagógica assistida.","category":"authoring","status":"available"},
-  {"slug":"classatelier","name":"ClassAtelier","logo":"./assets/apps/classatelier-logo.svg","description":"Edição visual, composição e acabamento das aulas.","category":"authoring","status":"available"},
-  {"slug":"classacervo","name":"ClassAcervo","logo":"./assets/apps/classacervo-logo.svg","description":"Organização, publicação e preservação dos materiais.","category":"management","status":"available"},
-  {"slug":"classpuente","name":"ClassPuente","logo":"./assets/apps/classpuente-logo.svg","description":"Integração assistida entre o Ecossistema Class e o Moodle.","category":"management","status":"pilot"},
-  {"slug":"classnotlibro","name":"ClassNotlibro","logo":"./assets/apps/classnotlibro-logo.svg","description":"Anotações pessoais, destaques, post-its e escrita sobre a aula.","category":"learning","status":"pilot"},
-  {"slug":"classsaga","name":"ClassSaga","logo":"./assets/apps/classsaga-logo.svg","description":"Relatórios pedagógicos e trajetórias de aprendizagem.","category":"reports","status":"pilot"},
-  {"slug":"classclavis","name":"ClassClavis","logo":"./assets/apps/classclavis-logo.svg","description":"Identidades, licenças, concessões e auditoria de acesso.","category":"management","status":"pilot"},
-  {"slug":"classgradus","name":"ClassGradus","logo":"./assets/apps/classgradus-logo.svg","description":"Atividades avaliativas, notas e integração acadêmica.","category":"learning","status":"planned"},
-  {"slug":"classelenchos","name":"ClassElenchos","logo":"./assets/apps/classelenchos-logo.svg","description":"Criação de exercícios, quizzes e experiências interativas.","category":"authoring","status":"planned"}
+  {"slug":"classauthor","name":"ClassAuthor","icon":"./assets/apps/classauthor-icone.svg","subtitle":"estúdio de autoria pedagógica","description":"Planejamento e autoria pedagógica assistida.","category":"authoring","status":"available"},
+  {"slug":"classatelier","name":"ClassAtelier","icon":"./assets/apps/classatelier-icone.svg","subtitle":"editor de aulas interativas","description":"Edição visual, composição e acabamento das aulas.","category":"authoring","status":"available"},
+  {"slug":"classacervo","name":"ClassAcervo","icon":"./assets/apps/classacervo-icone.svg","subtitle":"cursos e materiais publicados","description":"Organização, publicação e preservação dos materiais.","category":"management","status":"available"},
+  {"slug":"classpuente","name":"ClassPuente","icon":"./assets/apps/classpuente-icone.svg","subtitle":"integração entre Class e Moodle","description":"Integração assistida entre o Ecossistema Class e o Moodle.","category":"management","status":"pilot"},
+  {"slug":"classnotlibro","name":"ClassNotlibro","icon":"./assets/apps/classnotlibro-icone.svg","subtitle":"anotações pessoais sobre a aula","description":"Anotações pessoais, destaques, post-its e escrita sobre a aula.","category":"learning","status":"pilot"},
+  {"slug":"classsaga","name":"ClassSaga","icon":"./assets/apps/classsaga-icone.svg","subtitle":"relatórios e trajetórias","description":"Relatórios pedagógicos e trajetórias de aprendizagem.","category":"reports","status":"pilot"},
+  {"slug":"classclavis","name":"ClassClavis","icon":"./assets/apps/classclavis-icone.svg","subtitle":"identidades, licenças e acessos","description":"Identidades, licenças, concessões e auditoria de acesso.","category":"management","status":"pilot"},
+  {"slug":"classgradus","name":"ClassGradus","icon":"./assets/apps/classgradus-icone.svg","subtitle":"atividades avaliativas e notas","description":"Atividades avaliativas, notas e integração acadêmica.","category":"learning","status":"planned"},
+  {"slug":"classelenchos","name":"ClassElenchos","icon":"./assets/apps/classelenchos-icone.svg","subtitle":"exercícios e experiências interativas","description":"Criação de exercícios, quizzes e experiências interativas.","category":"authoring","status":"planned"}
 ]

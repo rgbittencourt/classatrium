@@ -2,6 +2,17 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.8.0] - 2026-12-01
+
+### Alterado
+
+- interface passa a seguir integralmente o padrão visual do ClassAuthor;
+- cabeçalho usa assinatura compacta padronizada, com a mesma espessura, escala e hierarquia tipográfica;
+- fundo geral, superfícies, bordas, títulos e textos adotam os tokens funcionais do ClassAuthor;
+- cartões deixam de reduzir logotipos completos e passam a compor ícone, nome e subtítulo em HTML legível;
+- todas as ferramentas recebem subtítulo funcional explícito, inclusive o ClassClavis;
+- versão atualizada para `0.8.0` conforme Versionamento Semântico.
+
 ## [0.7.2] - 2026-12-01
 
 ### Corrigido

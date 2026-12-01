@@ -7,13 +7,13 @@ test("catálogo tem slugs únicos e estados conhecidos", () => {
   assert.equal(apps.length, 9);
   assert.equal(new Set(apps.map((app) => app.slug)).size, apps.length);
   assert.equal(apps.every((app) => ["available", "pilot", "planned"].includes(app.status)), true);
-  assert.equal(apps.every((app) => existsSync(new URL(`../${app.logo.replace(/^\.\//, "")}`, import.meta.url))), true);
+  assert.equal(apps.every((app) => app.subtitle && existsSync(new URL(`../${app.icon.replace(/^\.\//, "")}`, import.meta.url))), true);
 });
 
 test("página identifica claramente o modo demonstrativo", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /Homologação · dados demonstrativos/);
-  assert.match(html, /v0\.7\.2/);
+  assert.match(html, /v0\.8\.0/);
   assert.doesNotMatch(html, /password|api[_-]?key|secret/i);
 });
 
@@ -27,17 +27,18 @@ test("integração guarda conexão somente na sessão e não contém credenciais
   assert.doesNotMatch(client, /test-owner-token|Bearer\s+[A-Za-z0-9_-]{16,}/);
 });
 
-test("rodapé e pacote apresentam a versão semântica 0.7.2", () => {
+test("rodapé e pacote apresentam a versão semântica 0.8.0", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.match(html, /v0\.7\.2/);
-  assert.equal(pkg.version, "0.7.2");
+  assert.match(html, /v0\.8\.0/);
+  assert.equal(pkg.version, "0.8.0");
 });
 
 test("cartões e rodapé usam as marcas oficiais", () => {
   const app = readFileSync(new URL("../src/app.js", import.meta.url), "utf8");
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(app, /class="tool-logo"/);
+  assert.match(app, /class="tool-identity"/);
+  assert.match(app, /tool-identity__icon/);
   assert.doesNotMatch(app, /class="tool-mark"/);
   assert.match(html, /ifsc-institutional-mark\.png/);
   assert.match(html, /inovalab-symbol\.png/);
@@ -47,7 +48,8 @@ test("cartões e rodapé usam as marcas oficiais", () => {
 test("cabeçalho segue o padrão positivo do ClassAuthor", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const css = readFileSync(new URL("../session.css", import.meta.url), "utf8");
-  assert.match(html, /classatrium-logo-horizontal\.svg/);
+  assert.match(html, /classatrium-icone-app\.svg/);
+  assert.match(html, /brand__wordmark/);
   assert.doesNotMatch(html, /classatrium-logo-horizontal-negativo\.svg/);
   assert.match(css, /background: rgba\(255,255,255,\.98\)/);
   assert.match(css, /border-bottom: 1px solid #c6ad76/);
@@ -56,7 +58,7 @@ test("cabeçalho segue o padrão positivo do ClassAuthor", () => {
 test("favicon segue o padrão claro e arredondado do Ecossistema Class", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const favicon = readFileSync(new URL("../web/favicon.svg", import.meta.url), "utf8");
-  assert.match(html, /favicon\.svg\?v=0\.7\.2/);
+  assert.match(html, /favicon\.svg\?v=0\.8\.0/);
   assert.match(favicon, /<rect[^>]+rx="28"[^>]+fill="#FFF8ED"/);
   assert.match(favicon, /viewBox="0 0 128 128"/);
 });
