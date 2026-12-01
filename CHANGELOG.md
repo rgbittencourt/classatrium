@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.5.2] - 2026-12-01
+
+### Corrigido
+
+- atualização das ações oficiais de empacotamento e implantação do GitHub Pages para versões compatíveis com Node 24.
+
 ## [0.5.1] - 2026-12-01
 
 ### Corrigido
