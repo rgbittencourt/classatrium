@@ -1,29 +1,29 @@
 const API_KEY = "classatrium_classclavis_api";
-const TOKEN_KEY = "classatrium_classclavis_token";
+const GRANT_KEY = "classatrium_classclavis_grant";
 
 export function importClassClavisConnection(location = globalThis.location, storage = globalThis.sessionStorage) {
   const params = new URLSearchParams(location.hash.replace(/^#/, ""));
   const apiBase = params.get("clavis");
-  const token = params.get("token");
-  if (!apiBase && !token) return false;
-  if (!apiBase || !token) throw new Error("incomplete_classclavis_connection");
+  const grant = params.get("grant");
+  if (!apiBase && !grant) return false;
+  if (!apiBase || !grant) throw new Error("incomplete_classclavis_connection");
   const parsed = new URL(apiBase);
   if (!['http:', 'https:'].includes(parsed.protocol)) throw new Error("invalid_classclavis_url");
   storage.setItem(API_KEY, parsed.href.replace(/\/$/, ""));
-  storage.setItem(TOKEN_KEY, token);
+  storage.setItem(GRANT_KEY, grant);
   history.replaceState(null, "", `${location.pathname}${location.search}`);
   return true;
 }
 
 export function createClassClavisClient({
   apiBase = globalThis.sessionStorage?.getItem(API_KEY) || "",
-  accessToken = globalThis.sessionStorage?.getItem(TOKEN_KEY) || "",
+  accessToken = globalThis.sessionStorage?.getItem(GRANT_KEY) || "",
   fixtureUrl = "./data/apps.json"
 } = {}) {
   return {
     async getPortal() {
       if (apiBase) {
-        if (!accessToken) throw new Error("classclavis_token_missing");
+        if (!accessToken) throw new Error("classclavis_grant_missing");
         const [catalogResponse, portalResponse] = await Promise.all([
           fetch(fixtureUrl),
           fetch(`${apiBase.replace(/\/$/, "")}/me/apps`, {

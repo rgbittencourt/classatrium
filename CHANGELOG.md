@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.4.0] - 2026-12-01
+
+### Segurança
+
+- substituição do token administrativo por concessão temporária do ClassClavis;
+- remoção da compatibilidade com fragmentos `token` no portal;
+- armazenamento da concessão somente durante a sessão da aba.
+
 ## [0.3.0] - 2026-12-01
 
 ### Adicionado
