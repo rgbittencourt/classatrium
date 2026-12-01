@@ -2,6 +2,21 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.2.0] - 2026-12-01
+
+### Adicionado
+
+- portal navegável e responsivo de homologação;
+- cabeçalho, identificação demonstrativa e rodapé institucional;
+- catálogo inicial de nove ferramentas do Ecossistema Class;
+- filtros por área e busca textual;
+- estados disponível, piloto e em preparação;
+- área reservada à continuidade de aulas e atividades;
+- cliente adaptador para futura integração com ClassClavis;
+- manifesto PWA compatível com publicação em subdiretório;
+- testes do catálogo e da identificação explícita do modo demonstrativo;
+- publicação automatizada no GitHub Pages.
+
 ## [0.1.0] - 2026-12-01
 
 ### Adicionado

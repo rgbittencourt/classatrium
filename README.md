@@ -6,8 +6,9 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.1.0  
-**Estado:** fundação de marca e arquitetura  
+**Versão:** 0.2.0
+
+**Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
 
 ## Escopo inicial
@@ -18,7 +19,23 @@ O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem C
 - arquitetura inicial da integração com ClassClavis;
 - preservação dos créditos e da licença do Ecossistema Class.
 
-O portal funcional ainda não está implementado. Nenhum login, licença ou dado pessoal é processado nesta versão.
+O portal usa somente dados demonstrativos nesta versão. Nenhum login, licença ou dado pessoal real é processado.
+
+## Executar localmente
+
+```sh
+npm test
+npm start
+```
+
+O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a fronteira da futura integração. Sem uma API configurada, carrega exclusivamente o catálogo demonstrativo.
+
+## Publicação
+
+O portal é publicado automaticamente no GitHub Pages a cada atualização da
+ramificação `main`. O endereço oficial de homologação é:
+
+<https://rgbittencourt.github.io/classatrium/>
 
 ## Estrutura
 

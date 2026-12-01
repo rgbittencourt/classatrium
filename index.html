@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14213D">
+  <meta name="description" content="Seu acesso ao Ecossistema Class. Ferramentas, aulas e recursos em um único lugar.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClassAtrium · Seu acesso ao Ecossistema Class">
+  <meta property="og:description" content="Ferramentas, aulas e recursos em um único lugar.">
+  <meta property="og:image" content="./web/og-image.png">
+  <title>ClassAtrium · Portal do Ecossistema Class</title>
+  <link rel="icon" href="./web/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./web/apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=DM+Sans:wght@400;500;700;800&family=Newsreader:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens/tokens.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#inicio" aria-label="ClassAtrium — início">
+        <img src="./svg/classatrium-logo-horizontal-negativo.svg" alt="ClassAtrium">
+      </a>
+      <div class="topbar__actions">
+        <span class="demo-badge"><span></span>Homologação · dados demonstrativos</span>
+        <button id="profile-button" class="profile-button" type="button" aria-label="Perfil demonstrativo">
+          <span class="avatar">RB</span><span class="profile-copy"><strong>Rogério Bittencourt</strong><small>Proprietário</small></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="eyebrow">SEU ESPAÇO NO ECOSSISTEMA CLASS</p>
+        <h1>Bem-vindo ao seu <em>Atrium</em>.</h1>
+        <p>Um único ponto de entrada para encontrar as ferramentas, aulas e recursos que foram liberados para você.</p>
+      </div>
+      <div class="identity-card">
+        <span class="identity-card__dot"></span>
+        <div><small>IDENTIDADE DE DEMONSTRAÇÃO</small><strong>Prof. Rogério Bittencourt</strong><span>IFSC · Câmpus Florianópolis-Continente</span></div>
+      </div>
+    </section>
+
+    <section class="portal" aria-labelledby="tools-title">
+      <div class="portal__heading">
+        <div><p class="eyebrow">MEU ECOSSISTEMA</p><h2 id="tools-title">Ferramentas disponíveis</h2></div>
+        <label class="search"><span aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="Buscar ferramenta" autocomplete="off"></label>
+      </div>
+      <nav id="filters" class="filters" aria-label="Filtrar ferramentas">
+        <button class="active" data-filter="all" type="button">Todas</button>
+        <button data-filter="authoring" type="button">Autoria</button>
+        <button data-filter="learning" type="button">Aprendizagem</button>
+        <button data-filter="management" type="button">Gestão</button>
+        <button data-filter="reports" type="button">Relatórios</button>
+      </nav>
+      <div id="tools-grid" class="tools-grid" aria-live="polite"></div>
+      <p id="empty-tools" class="empty hidden">Nenhuma ferramenta corresponde à busca.</p>
+    </section>
+
+    <section class="journey" aria-labelledby="journey-title">
+      <div><p class="eyebrow">CONTINUIDADE</p><h2 id="journey-title">Continue de onde parou</h2><p>Quando o ClassAtrium receber dados reais do ClassClavis, suas aulas e atividades recentes aparecerão aqui.</p></div>
+      <div class="journey__placeholder"><span>→</span><div><strong>Integração preparada</strong><small>Nenhum histórico real é consultado nesta homologação.</small></div></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer__inner">
+      <span><strong>Instituto Federal de Santa Catarina</strong> · Câmpus Florianópolis-Continente</span>
+      <span>DESENVOLVIDO PELO <strong>Prof. Rogério Bittencourt</strong> · INOVALAB</span>
+      <span>ClassAtrium v0.2.0 · Ecossistema Digital de Aprendizagem <em>Class</em></span>
+      <a href="https://github.com/rgbittencourt/classatrium" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </footer>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

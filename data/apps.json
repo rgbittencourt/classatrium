@@ -1,0 +1,11 @@
+[
+  {"slug":"classauthor","name":"ClassAuthor","description":"Planejamento e autoria pedagógica assistida.","category":"authoring","status":"available"},
+  {"slug":"classatelier","name":"ClassAtelier","description":"Edição visual, composição e acabamento das aulas.","category":"authoring","status":"available"},
+  {"slug":"classacervo","name":"ClassAcervo","description":"Organização, publicação e preservação dos materiais.","category":"management","status":"available"},
+  {"slug":"classpuente","name":"ClassPuente","description":"Integração assistida entre o Ecossistema Class e o Moodle.","category":"management","status":"pilot"},
+  {"slug":"classnotlibro","name":"ClassNotlibro","description":"Anotações pessoais, destaques, post-its e escrita sobre a aula.","category":"learning","status":"pilot"},
+  {"slug":"classsaga","name":"ClassSaga","description":"Relatórios pedagógicos e trajetórias de aprendizagem.","category":"reports","status":"pilot"},
+  {"slug":"classclavis","name":"ClassClavis","description":"Identidades, licenças, concessões e auditoria de acesso.","category":"management","status":"pilot"},
+  {"slug":"classgradus","name":"ClassGradus","description":"Atividades avaliativas, notas e integração acadêmica.","category":"learning","status":"planned"},
+  {"slug":"classelenchos","name":"ClassElenchos","description":"Criação de exercícios, quizzes e experiências interativas.","category":"authoring","status":"planned"}
+]
