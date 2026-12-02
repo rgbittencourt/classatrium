@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.10.4] - 2026-12-02
+
+### Alterado
+
+- barra inferior alinhada integralmente ao padrão oficial do ClassAtelier;
+- catálogo sincronizado com ClassAuthor 1.22.1, ClassAcervo 1.7.3, ClassPuente 0.9.3, ClassSaga 0.6.3 e ClassClavis 0.13.3.
+
 ## [0.10.3] - 2026-12-02
 
 ### Alterado
