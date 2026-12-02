@@ -96,13 +96,7 @@ export function createClassClavisClient({
           }))
         };
       }
-      const response = await fetch(fixtureUrl);
-      if (!response.ok) throw new Error("fixture_unavailable");
-      return {
-        mode: "demonstration",
-        user: { displayName: "Rogério Bittencourt", role: "Proprietário" },
-        applications: await response.json()
-      };
+      throw new Error("classclavis_access_required");
     }
   };
 }

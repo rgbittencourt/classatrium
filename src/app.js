@@ -7,6 +7,7 @@ const empty = document.querySelector("#empty-tools");
 const search = document.querySelector("#tool-search");
 let applications = [];
 let selectedFilter = "all";
+let authorized = false;
 
 const cover = document.querySelector(".hero");
 const toolsView = document.querySelector("#atrium-tools");
@@ -28,10 +29,13 @@ function setAtriumView(view, { updateHistory = true } = {}) {
   if (showTools) document.querySelector("#tools-title").focus({ preventScroll: true });
 }
 
-document.querySelector("#enter-atrium").addEventListener("click", () => setAtriumView("tools"));
+document.querySelector("#enter-atrium").addEventListener("click", () => {
+  if (authorized) setAtriumView("tools");
+  else document.querySelector("#user-access-code").focus();
+});
 document.querySelector("#back-to-cover").addEventListener("click", () => setAtriumView("cover"));
-globalThis.addEventListener("popstate", () => setAtriumView(location.hash === "#ferramentas" ? "tools" : "cover", { updateHistory: false }));
-setAtriumView(location.hash === "#ferramentas" ? "tools" : "cover", { updateHistory: false });
+globalThis.addEventListener("popstate", () => setAtriumView(authorized && location.hash === "#ferramentas" ? "tools" : "cover", { updateHistory: false }));
+setAtriumView("cover", { updateHistory: false });
 
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
@@ -64,6 +68,8 @@ function renderAction(app) {
 
 function renderIdentity(portal) {
   const live = portal.mode === "licensed-homologation";
+  authorized = live;
+  document.querySelector("#enter-atrium").disabled = !live;
   document.querySelector("#mode-label").textContent = live ? "Homologação · acesso pelo ClassClavis" : "Homologação · dados demonstrativos";
   document.querySelector("#identity-kind").textContent = live ? "IDENTIDADE AUTORIZADA PELO CLASSCLAVIS" : "IDENTIDADE DE DEMONSTRAÇÃO";
   document.querySelectorAll("[data-user-name]").forEach((element) => { element.textContent = portal.user.displayName; });
@@ -91,6 +97,7 @@ document.querySelector("#user-access-form").addEventListener("submit", async (ev
     applications = portal.applications;
     renderIdentity(portal);
     render();
+    setAtriumView("tools");
   } catch (failure) {
     error.textContent = failure.message === "invalid_or_expired_access" ? "Código inválido, revogado ou expirado." : "Não foi possível validar o acesso agora.";
   } finally {
@@ -117,6 +124,15 @@ try {
   renderIdentity(portal);
   render();
 } catch (error) {
+  authorized = false;
+  applications = [];
+  document.querySelector("#enter-atrium").disabled = true;
+  document.querySelector("#identity-kind").textContent = "ACESSO PROTEGIDO PELO CLASSCLAVIS";
+  document.querySelector("#session-context").textContent = "Informe o código pessoal enviado ao seu e-mail.";
+  document.querySelector("#mode-label").textContent = "Acesso protegido";
+  document.querySelectorAll("[data-user-name]").forEach((element) => { element.textContent = "Acesso não identificado"; });
+  document.querySelector("#profile-role").textContent = "Sem sessão";
+  document.querySelector("#identity-context").textContent = "Nenhuma ferramenta liberada";
   const expired = error?.message === "classclavis_grant_expired";
-  grid.innerHTML = `<p class="empty">${expired ? "Seu acesso temporário expirou. Reabra o ClassAtrium pelo ClassClavis." : "Não foi possível validar o acesso no ClassClavis. Reabra o link de homologação ou use o portal sem conexão configurada."}</p>`;
+  grid.innerHTML = `<p class="empty">${expired ? "Seu acesso temporário expirou. Informe novamente seu código pessoal." : "Acesso necessário. Nenhuma ferramenta é exibida sem autorização válida do ClassClavis."}</p>`;
 }

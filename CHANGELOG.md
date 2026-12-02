@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.14.0] - 2026-12-02
+
+### Alterado
+
+- removido o catálogo demonstrativo para visitantes sem concessão;
+- ferramentas passam a ser exibidas somente após validação real pelo ClassClavis;
+- acesso sem sessão permanece restrito à capa e ao formulário de código pessoal.
+
 ## [0.13.3] - 2026-12-02
 
 ### Atualizado
