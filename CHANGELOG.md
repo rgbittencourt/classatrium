@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.10.5] - 2026-12-02
+
+### Alterado
+
+- catálogo sincronizado com o ClassNotlibro `0.4.2` após a aplicação integral do padrão visual do Ecossistema Class.
+
 ## [0.10.4] - 2026-12-02
 
 ### Alterado
