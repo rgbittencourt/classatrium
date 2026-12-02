@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.12.1] - 2026-12-02
+
+### Corrigido
+
+- ocultação reforçada por classe para impedir qualquer resíduo visual da segunda etapa;
+- versionamento dos recursos de fluxo para invalidar caches da publicação anterior.
+
 ## [0.12.0] - 2026-12-02
 
 ### Alterado

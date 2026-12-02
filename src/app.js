@@ -17,6 +17,9 @@ function setAtriumView(view, { updateHistory = true } = {}) {
   cover.hidden = showTools;
   toolsView.hidden = !showTools;
   journeyView.hidden = !showTools;
+  cover.classList.toggle("hidden", showTools);
+  toolsView.classList.toggle("hidden", !showTools);
+  journeyView.classList.toggle("hidden", !showTools);
   document.body.classList.toggle("atrium-open", showTools);
   if (updateHistory) {
     history.pushState({ atriumView: view }, "", showTools ? "#ferramentas" : `${location.pathname}${location.search}`);
