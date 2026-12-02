@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   clearClassClavisConnection,
   connectionExpiresAt,
+  connectWithAccessCode,
   createClassClavisClient,
   importClassClavisConnection
 } from "../src/classclavis-client.js";
@@ -57,4 +58,30 @@ test("encerramento manual remove somente a conexão da sessão", () => {
   clearClassClavisConnection(target);
   assert.equal(target.getItem("classatrium_classclavis_api"), null);
   assert.equal(target.getItem("classatrium_classclavis_grant"), null);
+});
+
+test("troca código pessoal por uma concessão temporária e salva somente na sessão", async () => {
+  const target = storage();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, "https://classclavis.example/api/v1/sessions/user");
+    assert.deepEqual(JSON.parse(options.body), { accessCode: "codigo-pessoal-seguro" });
+    return new Response(JSON.stringify({ accessToken: "grant", apiBase: "https://classclavis.example/api/v1", expiresAt: "2027-01-01T00:00:00.000Z" }), { status: 201, headers: { "Content-Type": "application/json" } });
+  };
+  try {
+    const result = await connectWithAccessCode(" codigo-pessoal-seguro ", { apiBase: "https://classclavis.example/api/v1", storage: target });
+    assert.equal(result.accessToken, "grant");
+    assert.equal(target.getItem("classatrium_classclavis_api"), "https://classclavis.example/api/v1");
+    assert.equal(target.getItem("classatrium_classclavis_grant"), "grant");
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("não mantém dados quando o código pessoal é recusado", async () => {
+  const target = storage();
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(JSON.stringify({ error: "invalid_or_expired_access" }), { status: 401, headers: { "Content-Type": "application/json" } });
+  try {
+    await assert.rejects(() => connectWithAccessCode("codigo-invalido", { apiBase: "https://classclavis.example/api/v1", storage: target }), /invalid_or_expired_access/);
+    assert.equal(target.getItem("classatrium_classclavis_grant"), null);
+  } finally { globalThis.fetch = originalFetch; }
 });

@@ -1,4 +1,4 @@
-import { clearClassClavisConnection, createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
+import { clearClassClavisConnection, connectWithAccessCode, createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
 
 const categoryLabels = { authoring: "Autoria", learning: "Aprendizagem", management: "Gestão", reports: "Relatórios" };
 const statusLabels = { available: "Disponível", pilot: "Piloto", planned: "Em preparação" };
@@ -72,11 +72,31 @@ function renderIdentity(portal) {
   document.querySelector(".avatar").textContent = portal.user.displayName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
   const sessionContext = document.querySelector("#session-context");
   const disconnect = document.querySelector("#disconnect-clavis");
+  document.querySelector("#user-access-form").classList.toggle("hidden", live);
   if (live && portal.connectionExpiresAt) {
     sessionContext.textContent = `Acesso temporário até ${new Date(portal.connectionExpiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
     disconnect.classList.remove("hidden");
   }
 }
+
+document.querySelector("#user-access-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const error = document.querySelector("#user-access-error");
+  const submit = event.currentTarget.querySelector("button");
+  error.textContent = "";
+  submit.disabled = true;
+  try {
+    await connectWithAccessCode(document.querySelector("#user-access-code").value);
+    const portal = await createClassClavisClient().getPortal();
+    applications = portal.applications;
+    renderIdentity(portal);
+    render();
+  } catch (failure) {
+    error.textContent = failure.message === "invalid_or_expired_access" ? "Código inválido, revogado ou expirado." : "Não foi possível validar o acesso agora.";
+  } finally {
+    submit.disabled = false;
+  }
+});
 
 document.querySelector("#disconnect-clavis").addEventListener("click", () => {
   clearClassClavisConnection();

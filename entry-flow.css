@@ -32,3 +32,12 @@
 }
 
 #tools-title { outline: none; }
+
+.user-access-form { margin-top: 18px; }
+.user-access-form label { display: block; margin-bottom: 7px; color: #45546a; font-size: 11px; font-weight: 700; }
+.user-access-form > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 7px; }
+.user-access-form input { min-width: 0; height: 40px; padding: 0 11px; border: 1px solid #dce1e6; border-radius: 6px; background: #fbfcfd; color: #27384c; font: 12px Inter, "Segoe UI", Arial, sans-serif; }
+.user-access-form input:focus { border-color: #b49a69; background: #fff; box-shadow: 0 0 0 3px rgba(181, 139, 65, .09); outline: 0; }
+.user-access-form button { height: 40px; padding: 0 13px; border: 1px solid #14213d; border-radius: 6px; background: #fff; color: #14213d; font: 700 11px Inter, "Segoe UI", Arial, sans-serif; cursor: pointer; }
+.user-access-form button:disabled { cursor: wait; opacity: .55; }
+.user-access-error { min-height: 15px; margin: 6px 0 0; color: #a43e2c; font-size: 10px; line-height: 1.4; }

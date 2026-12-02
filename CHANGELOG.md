@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.13.0] - 2026-12-02
+
+### Adicionado
+
+- validação de código pessoal diretamente na capa;
+- troca segura do código por concessão curta do ClassClavis;
+- atualização imediata da identidade e do catálogo autorizado;
+- mensagens específicas para código inválido, revogado ou expirado.
+
 ## [0.12.1] - 2026-12-02
 
 ### Corrigido

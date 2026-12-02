@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.7.2
+**Versão:** 0.13.0
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -19,7 +19,7 @@ O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem C
 - arquitetura inicial da integração com ClassClavis;
 - preservação dos créditos e da licença do Ecossistema Class.
 
-Sem uma concessão válida, o portal usa somente dados demonstrativos. Na homologação integrada, recebe do ClassClavis apenas a identidade mínima e o catálogo autorizado; o segredo administrativo nunca chega ao navegador.
+Sem uma concessão válida, o portal usa somente dados demonstrativos. Na homologação integrada, a pessoa informa o código pessoal recebido e o ClassAtrium recebe do ClassClavis apenas a identidade mínima e o catálogo autorizado; o segredo administrativo nunca chega ao navegador.
 
 ## Executar localmente
 
@@ -32,15 +32,14 @@ O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a f
 
 ### Homologação integrada com o ClassClavis
 
-1. inicie o ClassClavis v0.12.0 em `127.0.0.1:4174` ou use a API Cloudflare de homologação;
-2. emita uma licença individual para o proprietário no painel local;
-3. inicie o ClassAtrium em `127.0.0.1:4180`;
-4. clique em **Abrir ClassAtrium** no cabeçalho do ClassClavis.
+1. abra o ClassClavis v0.15.0 e entre como proprietário;
+2. em **Acessos ao Atrium**, escolha a pessoa, as ferramentas e a validade;
+3. copie o código pessoal exibido uma única vez;
+4. abra o ClassAtrium e valide esse código na capa.
 
-O ClassClavis emite uma concessão exclusiva para o portal, válida por dez
-minutos. O fragmento é apagado imediatamente e a conexão permanece somente em
-`sessionStorage`. O token administrativo nunca chega ao ClassAtrium e nenhuma
-credencial é gravada no repositório ou em armazenamento persistente.
+O ClassClavis troca o código por uma concessão exclusiva para o portal, válida por dez
+minutos. A conexão permanece somente em `sessionStorage`. O token administrativo nunca
+chega ao ClassAtrium e nenhuma credencial é gravada no repositório ou em armazenamento persistente.
 
 A integração remota foi validada em 1º de dezembro de 2026 com a API
 `classclavis-homologacao` no plano gratuito da Cloudflare. A concessão expirada

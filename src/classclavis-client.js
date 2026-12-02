@@ -1,5 +1,6 @@
 const API_KEY = "classatrium_classclavis_api";
 const GRANT_KEY = "classatrium_classclavis_grant";
+const DEFAULT_CLASSCLAVIS_API = "https://classclavis-homologacao.rogerio-bittencourt-1a9.workers.dev/api/v1";
 
 function grantPayload(grant) {
   try {
@@ -23,6 +24,25 @@ export function connectionExpiresAt(grant) {
 export function clearClassClavisConnection(storage = globalThis.sessionStorage) {
   storage?.removeItem(API_KEY);
   storage?.removeItem(GRANT_KEY);
+}
+
+export async function connectWithAccessCode(accessCode, {
+  apiBase = DEFAULT_CLASSCLAVIS_API,
+  storage = globalThis.sessionStorage
+} = {}) {
+  const response = await fetch(`${apiBase.replace(/\/$/, "")}/sessions/user`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ accessCode: String(accessCode || "").trim() })
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.error || "classclavis_access_denied");
+  }
+  const session = await response.json();
+  storage.setItem(API_KEY, String(session.apiBase || apiBase).replace(/\/$/, ""));
+  storage.setItem(GRANT_KEY, session.accessToken);
+  return session;
 }
 
 export function importClassClavisConnection(location = globalThis.location, storage = globalThis.sessionStorage, browserHistory = globalThis.history) {
