@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.12.0] - 2026-12-02
+
+### Alterado
+
+- capa de entrada separada do catálogo de ferramentas;
+- ferramentas e continuidade aparecem somente após a ação explícita de entrada;
+- navegação permite retornar à capa e respeita o histórico do navegador.
+
 ## [0.11.0] - 2026-12-02
 
 ### Alterado

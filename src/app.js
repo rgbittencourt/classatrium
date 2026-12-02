@@ -8,6 +8,28 @@ const search = document.querySelector("#tool-search");
 let applications = [];
 let selectedFilter = "all";
 
+const cover = document.querySelector(".hero");
+const toolsView = document.querySelector("#atrium-tools");
+const journeyView = document.querySelector("#atrium-journey");
+
+function setAtriumView(view, { updateHistory = true } = {}) {
+  const showTools = view === "tools";
+  cover.hidden = showTools;
+  toolsView.hidden = !showTools;
+  journeyView.hidden = !showTools;
+  document.body.classList.toggle("atrium-open", showTools);
+  if (updateHistory) {
+    history.pushState({ atriumView: view }, "", showTools ? "#ferramentas" : `${location.pathname}${location.search}`);
+  }
+  globalThis.scrollTo({ top: 0, behavior: "smooth" });
+  if (showTools) document.querySelector("#tools-title").focus({ preventScroll: true });
+}
+
+document.querySelector("#enter-atrium").addEventListener("click", () => setAtriumView("tools"));
+document.querySelector("#back-to-cover").addEventListener("click", () => setAtriumView("cover"));
+globalThis.addEventListener("popstate", () => setAtriumView(location.hash === "#ferramentas" ? "tools" : "cover", { updateHistory: false }));
+setAtriumView(location.hash === "#ferramentas" ? "tools" : "cover", { updateHistory: false });
+
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>'"]/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
 })[character]);

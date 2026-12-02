@@ -1,0 +1,34 @@
+.entry-primary {
+  border: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.hero[hidden],
+.portal[hidden],
+.journey[hidden] {
+  display: none !important;
+}
+
+.atrium-open main {
+  padding-top: 30px;
+}
+
+.cover-return {
+  margin: 0 0 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #677383;
+  font: 600 11px/1 Inter, "Segoe UI", Arial, sans-serif;
+  cursor: pointer;
+}
+
+.cover-return:hover { color: #14213d; }
+.cover-return:focus-visible,
+.entry-primary:focus-visible {
+  outline: 3px solid rgba(191, 76, 52, .25);
+  outline-offset: 3px;
+}
+
+#tools-title { outline: none; }
