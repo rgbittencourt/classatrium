@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.10.3] - 2026-12-02
+
+### Alterado
+
+- catálogo sincronizado com ClassAcervo 1.7.2, ClassPuente 0.9.2 e ClassSaga 0.6.2.
+
 ## [0.10.2] - 2026-12-01
 
 ### Alterado
