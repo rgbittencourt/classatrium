@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.14.1] - 2026-12-02
+
+### Corrigido
+
+- catálogo sincronizado com o ClassClavis 0.21.0.
+
 ## [0.14.0] - 2026-12-02
 
 ### Alterado
