@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
+## [0.11.0] - 2026-12-02
+
+### Alterado
+
+- capa de entrada reconstruída a partir do padrão visual do ClassAuthor;
+- composição editorial em duas colunas, tipografia, escala, pesos, cores e espaçamentos normalizados;
+- cartão de identidade e chamada principal alinhados ao padrão oficial de entrada;
+- catálogo sincronizado com o ClassClavis 0.14.0.
+
 ## [0.10.5] - 2026-12-02
 
 ### Alterado
