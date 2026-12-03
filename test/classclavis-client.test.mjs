@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  authorizedApplicationUrl,
   clearClassClavisConnection,
   connectionExpiresAt,
   connectWithAccessCode,
@@ -83,5 +84,22 @@ test("não mantém dados quando o código pessoal é recusado", async () => {
   try {
     await assert.rejects(() => connectWithAccessCode("codigo-invalido", { apiBase: "https://classclavis.example/api/v1", storage: target }), /invalid_or_expired_access/);
     assert.equal(target.getItem("classatrium_classclavis_grant"), null);
+  } finally { globalThis.fetch = originalFetch; }
+});
+
+test("emite concessão mínima para o ClassPuente e a transporta somente no fragmento", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, "https://classclavis.example/api/v1/authorizations/check");
+    assert.equal(options.headers.Authorization, "Bearer portal-grant");
+    assert.deepEqual(JSON.parse(options.body), { app: "classpuente", capability: "activity.configure" });
+    return new Response(JSON.stringify({ allowed: true, grantToken: "puente-grant" }), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  try {
+    const decision = await createClassClavisClient({ apiBase: "https://classclavis.example/api/v1", accessToken: "portal-grant" }).authorizeApplication("classpuente", "activity.configure");
+    const target = new URL(authorizedApplicationUrl("https://puente.example/", decision.apiBase, decision.grantToken));
+    assert.equal(target.search, "");
+    assert.equal(new URLSearchParams(target.hash.slice(1)).get("grant"), "puente-grant");
+    assert.equal(new URLSearchParams(target.hash.slice(1)).get("clavis"), "https://classclavis.example/api/v1");
   } finally { globalThis.fetch = originalFetch; }
 });

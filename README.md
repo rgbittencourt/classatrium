@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.14.1
+**Versão:** 0.15.0
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -40,6 +40,8 @@ O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a f
 O ClassClavis troca o código por uma concessão exclusiva para o portal, válida por dez
 minutos. A conexão permanece somente em `sessionStorage`. O token administrativo nunca
 chega ao ClassAtrium e nenhuma credencial é gravada no repositório ou em armazenamento persistente.
+
+Ao abrir o ClassPuente, o Atrium solicita ao ClassClavis uma concessão adicional de cinco minutos, limitada ao público `classpuente` e à capacidade `activity.configure`. Ela é enviada somente no fragmento, removida imediatamente pelo ClassPuente e não acompanha o endereço do Moodle.
 
 A integração remota foi validada em 1º de dezembro de 2026 com a API
 `classclavis-homologacao` no plano gratuito da Cloudflare. A concessão expirada

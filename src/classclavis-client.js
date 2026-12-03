@@ -97,6 +97,28 @@ export function createClassClavisClient({
         };
       }
       throw new Error("classclavis_access_required");
+    },
+    async authorizeApplication(app, capability, resourceId = "") {
+      if (!apiBase || !accessToken) throw new Error("classclavis_access_required");
+      const response = await fetch(`${apiBase.replace(/\/$/, "")}/authorizations/check`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ app, capability, ...(resourceId ? { resourceId } : {}) })
+      });
+      const decision = await response.json().catch(() => ({}));
+      if (!response.ok || !decision.allowed || !decision.grantToken) {
+        throw new Error(decision.reason || decision.error || "classclavis_authorization_denied");
+      }
+      return { ...decision, apiBase: apiBase.replace(/\/$/, "") };
     }
   };
+}
+
+export function authorizedApplicationUrl(launchUrl, apiBase, grantToken) {
+  const target = new URL(launchUrl);
+  const params = new URLSearchParams(target.hash.replace(/^#/, ""));
+  params.set("clavis", String(apiBase || "").replace(/\/$/, ""));
+  params.set("grant", grantToken);
+  target.hash = params.toString();
+  return target.href;
 }

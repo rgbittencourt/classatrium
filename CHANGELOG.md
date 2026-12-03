@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.15.0] - 2026-12-03
+
+### Adicionado
+
+- abertura autorizada do ClassPuente com concessão curta `activity.configure` emitida pelo ClassClavis;
+- transporte da concessão somente no fragmento e sem armazenamento persistente;
+- recusa da abertura quando o ClassClavis não confirma a capacidade específica.
+
+### Alterado
+
+- catálogo sincronizado com ClassClavis `0.27.0`, ClassPuente `0.10.0` e ClassNotlibro `0.6.0`.
+
 Todas as mudanças relevantes seguem o Versionamento Semântico.
 
 ## [0.14.1] - 2026-12-02

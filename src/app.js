@@ -1,4 +1,4 @@
-import { clearClassClavisConnection, connectWithAccessCode, createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
+import { authorizedApplicationUrl, clearClassClavisConnection, connectWithAccessCode, createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
 
 const categoryLabels = { authoring: "Autoria", learning: "Aprendizagem", management: "Gestão", reports: "Relatórios" };
 const statusLabels = { available: "Disponível", pilot: "Piloto", planned: "Em preparação" };
@@ -61,10 +61,29 @@ function render() {
 
 function renderAction(app) {
   if (app.launchUrl && /^https:\/\//.test(app.launchUrl)) {
+    if (app.slug === "classpuente") return `<button class="card-action" type="button" data-authorized-launch="classpuente" data-launch-url="${escapeHtml(app.launchUrl)}">Abrir ferramenta ↗</button>`;
     return `<a class="card-action" href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noreferrer">Abrir ferramenta ↗</a>`;
   }
   return `<span class="card-action">${app.status === "available" ? "Acesso autorizado" : "Acesso piloto"}</span>`;
 }
+
+grid.addEventListener("click", async (event) => {
+  const trigger = event.target.closest("[data-authorized-launch='classpuente']");
+  if (!trigger) return;
+  trigger.disabled = true;
+  const popup = globalThis.open("about:blank", "_blank");
+  try {
+    const decision = await createClassClavisClient().authorizeApplication("classpuente", "activity.configure");
+    const target = authorizedApplicationUrl(trigger.dataset.launchUrl, decision.apiBase, decision.grantToken);
+    if (popup) { popup.opener = null; popup.location.replace(target); }
+    else globalThis.location.href = target;
+  } catch {
+    popup?.close();
+    trigger.textContent = "Autorização indisponível";
+  } finally {
+    trigger.disabled = false;
+  }
+});
 
 function renderIdentity(portal) {
   const live = portal.mode === "licensed-homologation";
