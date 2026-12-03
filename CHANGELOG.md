@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.1] - 2026-12-03
+
+### Corrigido
+
+- o endereço publicado do catálogo do Atrium prevalece sobre cadastros remotos antigos, garantindo que o ClassPuente abra em `/public/` e limpe imediatamente a concessão curta do fragmento;
+- catálogo sincronizado com ClassClavis `0.27.1`.
+
 ## [0.15.0] - 2026-12-03
 
 ### Adicionado

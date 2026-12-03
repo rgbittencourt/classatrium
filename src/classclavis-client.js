@@ -89,11 +89,15 @@ export function createClassClavisClient({
         return {
           ...portal,
           connectionExpiresAt: expiresAt.toISOString(),
-          applications: portal.applications.map((app) => ({
-            ...details.get(app.slug),
-            ...app,
-            status: app.status === "active" ? "available" : app.status
-          }))
+          applications: portal.applications.map((app) => {
+            const catalogEntry = details.get(app.slug) || {};
+            return {
+              ...catalogEntry,
+              ...app,
+              launchUrl: catalogEntry.launchUrl || app.launchUrl,
+              status: app.status === "active" ? "available" : app.status
+            };
+          })
         };
       }
       throw new Error("classclavis_access_required");

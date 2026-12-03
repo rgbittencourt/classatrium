@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.15.0
+**Versão:** 0.15.1
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -32,7 +32,7 @@ O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a f
 
 ### Homologação integrada com o ClassClavis
 
-1. abra o ClassClavis v0.15.0 e entre como proprietário;
+1. abra o ClassClavis e entre como proprietário;
 2. em **Acessos ao Atrium**, escolha a pessoa, as ferramentas e a validade;
 3. copie o código pessoal exibido uma única vez;
 4. abra o ClassAtrium e valide esse código na capa.
