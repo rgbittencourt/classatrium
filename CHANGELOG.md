@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.17.2] - 2026-12-04
+
+- sincroniza ClassAuthor `1.23.2`, com capa rolável e validação silenciosa antes de mostrar uma eventual portaria.
+
 ## [0.17.1] - 2026-12-04
 
 - sincroniza o catálogo com ClassAuthor `1.23.1`, que corrige o travamento e devolve a rolagem de segurança ao workspace.
