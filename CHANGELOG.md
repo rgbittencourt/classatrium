@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.17.3] - 2026-12-04
+
+- sincroniza ClassAtelier `1.39.0`, agora com validação de licença antes de abrir o editor;
+- sincroniza ClassAuthor `1.24.0`, que exige a sessão licenciada do Atelier nas operações integradas.
+
 ## [0.17.2] - 2026-12-04
 
 - sincroniza ClassAuthor `1.23.2`, com capa rolável e validação silenciosa antes de mostrar uma eventual portaria.
