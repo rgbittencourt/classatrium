@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.16.8] - 2026-12-04
+
+- sincroniza o catálogo com ClassClavis `0.35.0`, que troca a concessão do card por uma sessão administrativa do proprietário sem solicitar outra chave.
+
 ## [0.16.7] - 2026-12-04
 
 - sincroniza o catálogo com ClassClavis `0.34.2`, que autoriza a origem oficial do ClassAuthor a criar sua sessão protegida.
