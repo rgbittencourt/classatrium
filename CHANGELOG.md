@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.3] - 2026-12-04
+
+### Alterado
+
+- catálogo sincronizado com ClassPuente `0.12.0` e ClassClavis `0.32.0`;
+- ClassPuente permanece disponível, mas sua CAPA agora exige lançamento autorizado pelo ClassAtrium.
+
 ## [0.16.2] - 2026-12-03
 
 ### Corrigido
