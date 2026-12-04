@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.16.2] - 2026-12-03
+
+### Corrigido
+
+- card do próprio ClassAtrium passa a usar ícone, versão, subtítulo, descrição e manual oficiais;
+- ClassAtrium e ClassNotlibro passam a aparecer como `Disponível`, refletindo sua situação atual.
+
 ## [0.16.1] - 2026-12-03
 
 ### Alterado
