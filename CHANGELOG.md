@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.5] - 2026-12-04
+
+### Alterado
+
+- sincroniza ClassAuthor `1.23.0` e ClassClavis `0.34.0`;
+- lança o ClassAuthor pela sessão de aplicação protegida;
+- mantém o código de IA do ClassAuthor separado da licença de uso.
+
 ## [0.16.4] - 2026-12-04
 
 ### Alterado
