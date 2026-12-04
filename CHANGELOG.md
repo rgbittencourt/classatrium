@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.18.0] - 2026-12-04
+
+- torna o catálogo devolvido pelo ClassClavis a fonte oficial das versões, endereços e estados exibidos nos cards;
+- mantém o catálogo local somente como apoio visual e contingência, evitando que uma cópia antiga substitua dados atuais do servidor;
+- sincroniza o catálogo de contingência com ClassAuthor `1.25.0`, ClassAtelier `1.40.1`, ClassAcervo `1.9.0` e ClassClavis `0.38.2`.
+
 ## [0.17.5] - 2026-12-04
 
 - reforça a persistência da sessão do único proprietário: após a identidade ser confirmada pelo ClassClavis, a conexão permanente é promovida explicitamente ao armazenamento durável e mantida também na aba atual;

@@ -140,3 +140,22 @@ test("solicita ao gateway a URL oficial e a concessão antes de lançar qualquer
     assert.equal(new URLSearchParams(target.hash.slice(1)).get("grant"), "author-grant");
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("catálogo do ClassClavis prevalece sobre a cópia visual local", async () => {
+  const originalFetch = globalThis.fetch;
+  const grant = token({ exp: "9999-12-31T23:59:59.999Z", permanent: true });
+  globalThis.fetch = async (url) => {
+    if (url === "./data/apps.json") {
+      return new Response(JSON.stringify([{ slug: "classatelier", version: "1.39.1", launchUrl: "https://antigo.example/", icon: "./icone.svg", subtitle: "editor" }]), { status: 200 });
+    }
+    assert.equal(url, "https://classclavis.example/api/v1/me/apps");
+    return new Response(JSON.stringify({ applications: [{ slug: "classatelier", version: "1.40.1", launchUrl: "https://atual.example/", status: "active" }] }), { status: 200 });
+  };
+  try {
+    const portal = await createClassClavisClient({ apiBase: "https://classclavis.example/api/v1", accessToken: grant }).getPortal();
+    assert.equal(portal.applications[0].version, "1.40.1");
+    assert.equal(portal.applications[0].launchUrl, "https://atual.example/");
+    assert.equal(portal.applications[0].icon, "./icone.svg");
+    assert.equal(portal.applications[0].subtitle, "editor");
+  } finally { globalThis.fetch = originalFetch; }
+});

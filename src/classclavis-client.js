@@ -123,7 +123,9 @@ export function createClassClavisClient({
             return {
               ...catalogEntry,
               ...app,
-              launchUrl: catalogEntry.launchUrl || app.launchUrl,
+              launchUrl: app.launchUrl || catalogEntry.launchUrl,
+              manualUrl: app.manualUrl || catalogEntry.manualUrl,
+              icon: app.icon || catalogEntry.icon,
               status: app.status === "active" ? "available" : app.status
             };
           })
