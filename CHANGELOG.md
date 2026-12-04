@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.17.5] - 2026-12-04
+
+- reforça a persistência da sessão do único proprietário: após a identidade ser confirmada pelo ClassClavis, a conexão permanente é promovida explicitamente ao armazenamento durável e mantida também na aba atual;
+- impede que uma simples atualização do ClassAtrium volte a pedir a credencial permanente.
+
 ## [0.17.4] - 2026-12-04
 
 - sincroniza ClassAtelier `1.39.1`, que corrige a marca exibida durante “Validando seu acesso…”.

@@ -6,7 +6,8 @@ import {
   connectionExpiresAt,
   connectWithAccessCode,
   createClassClavisClient,
-  importClassClavisConnection
+  importClassClavisConnection,
+  preservePermanentOwnerConnection
 } from "../src/classclavis-client.js";
 
 function token(payload) {
@@ -75,6 +76,25 @@ test("troca código pessoal por uma concessão temporária e salva somente na se
     assert.equal(target.getItem("classatrium_classclavis_api"), "https://classclavis.example/api/v1");
     assert.equal(target.getItem("classatrium_classclavis_grant"), "grant");
   } finally { globalThis.fetch = originalFetch; }
+});
+
+test("proprietário confirmado promove a conexão atual ao armazenamento permanente", () => {
+  const beforeLocal = globalThis.localStorage;
+  const beforeSession = globalThis.sessionStorage;
+  const local = storage();
+  const temporary = storage();
+  Object.defineProperty(globalThis, "localStorage", { value: local, configurable: true });
+  Object.defineProperty(globalThis, "sessionStorage", { value: temporary, configurable: true });
+  temporary.setItem("classatrium_classclavis_api", "https://classclavis.example/api/v1");
+  temporary.setItem("classatrium_classclavis_grant", token({ exp: "9999-12-31T23:59:59.999Z", permanent: true }));
+  try {
+    assert.equal(preservePermanentOwnerConnection(), true);
+    assert.equal(local.getItem("classatrium_classclavis_api"), "https://classclavis.example/api/v1");
+    assert.match(local.getItem("classatrium_classclavis_grant"), /^header\./);
+  } finally {
+    Object.defineProperty(globalThis, "localStorage", { value: beforeLocal, configurable: true });
+    Object.defineProperty(globalThis, "sessionStorage", { value: beforeSession, configurable: true });
+  }
 });
 
 test("não mantém dados quando o código pessoal é recusado", async () => {

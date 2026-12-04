@@ -30,6 +30,14 @@ function storedConnection() {
   };
 }
 
+export function preservePermanentOwnerConnection() {
+  const connection = storedConnection();
+  if (!connection.apiBase || !connection.accessToken) return false;
+  globalThis.localStorage?.setItem(API_KEY, connection.apiBase);
+  globalThis.localStorage?.setItem(GRANT_KEY, connection.accessToken);
+  return true;
+}
+
 export function clearClassClavisConnection(storage) {
   const targets = storage ? [storage] : [globalThis.localStorage, globalThis.sessionStorage];
   targets.forEach((target) => {
@@ -56,6 +64,10 @@ export async function connectWithAccessCode(accessCode, {
   clearClassClavisConnection();
   target.setItem(API_KEY, String(session.apiBase || apiBase).replace(/\/$/, ""));
   target.setItem(GRANT_KEY, session.accessToken);
+  if (session.permanent && globalThis.sessionStorage && globalThis.sessionStorage !== target) {
+    globalThis.sessionStorage.setItem(API_KEY, String(session.apiBase || apiBase).replace(/\/$/, ""));
+    globalThis.sessionStorage.setItem(GRANT_KEY, session.accessToken);
+  }
   return session;
 }
 

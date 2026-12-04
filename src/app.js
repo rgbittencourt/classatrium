@@ -1,4 +1,4 @@
-import { authorizedApplicationUrl, clearClassClavisConnection, connectWithAccessCode, createClassClavisClient, importClassClavisConnection } from "./classclavis-client.js";
+import { authorizedApplicationUrl, clearClassClavisConnection, connectWithAccessCode, createClassClavisClient, importClassClavisConnection, preservePermanentOwnerConnection } from "./classclavis-client.js";
 
 const categoryLabels = { authoring: "Autoria", learning: "Aprendizagem", management: "Gestão", reports: "Relatórios" };
 const statusLabels = { available: "Disponível", pilot: "Piloto", planned: "Em preparação" };
@@ -97,6 +97,7 @@ function renderIdentity(portal) {
   document.querySelector(".avatar").textContent = portal.user.displayName.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
   const sessionContext = document.querySelector("#session-context");
   const disconnect = document.querySelector("#disconnect-clavis");
+  if (live && (portal.connectionPermanent || portal.user.role === "Proprietário" || portal.user.role === "owner")) preservePermanentOwnerConnection();
   document.querySelector("#user-access-form").classList.toggle("hidden", live);
   if (live && portal.connectionExpiresAt) {
     sessionContext.textContent = portal.connectionPermanent
