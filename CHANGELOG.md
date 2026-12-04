@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.16.7] - 2026-12-04
+
+- sincroniza o catálogo com ClassClavis `0.34.2`, que autoriza a origem oficial do ClassAuthor a criar sua sessão protegida.
+
 ## [0.16.6] - 2026-12-04
 
 - passa a chamar corretamente a entrada de credencial pessoal do Ecossistema Class, emitida e administrada pelo ClassClavis;
