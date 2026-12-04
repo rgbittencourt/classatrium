@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.17.1] - 2026-12-04
+
+- sincroniza o catálogo com ClassAuthor `1.23.1`, que corrige o travamento e devolve a rolagem de segurança ao workspace.
+
 ## [0.17.0] - 2026-12-04
 
 - mantém permanentemente no navegador a sessão do único proprietário, sem guardar o texto da credencial humana;
