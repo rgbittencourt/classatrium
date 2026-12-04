@@ -16,7 +16,7 @@ test("página identifica claramente o acesso protegido", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /Acesso protegido/);
   assert.match(html, /Nenhuma ferramenta liberada/);
-  assert.match(html, /v0\.16\.0/);
+  assert.match(html, /v0\.16\.1/);
   assert.doesNotMatch(html, /password|api[_-]?key|secret/i);
 });
 
@@ -42,11 +42,11 @@ test("integração guarda conexão somente na sessão e não contém credenciais
   assert.doesNotMatch(client, /test-owner-token|Bearer\s+[A-Za-z0-9_-]{16,}/);
 });
 
-test("rodapé e pacote apresentam a versão semântica 0.16.0", () => {
+test("rodapé e pacote apresentam a versão semântica 0.16.1", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-  assert.match(html, /v0\.16\.0/);
-  assert.equal(pkg.version, "0.16.0");
+  assert.match(html, /v0\.16\.1/);
+  assert.equal(pkg.version, "0.16.1");
 });
 
 test("cartões e rodapé usam as marcas oficiais", () => {
@@ -73,7 +73,7 @@ test("cabeçalho segue o padrão positivo do ClassAuthor", () => {
 test("favicon segue o padrão claro e arredondado do Ecossistema Class", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const favicon = readFileSync(new URL("../web/favicon.svg", import.meta.url), "utf8");
-  assert.match(html, /favicon\.svg\?v=0\.16\.0/);
+  assert.match(html, /favicon\.svg\?v=0\.16\.1/);
   assert.match(favicon, /<rect[^>]+rx="28"[^>]+fill="#FFF8ED"/);
   assert.match(favicon, /viewBox="0 0 128 128"/);
 });

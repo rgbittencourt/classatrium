@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.1] - 2026-12-03
+
+### Alterado
+
+- catálogo sincronizado com ClassClavis `0.31.1`, que torna permanente exclusivamente o acesso pessoal do proprietário.
+
 ## [0.16.0] - 2026-12-03
 
 ### Adicionado
