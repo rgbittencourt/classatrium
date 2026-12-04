@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.17.4] - 2026-12-04
+
+- sincroniza ClassAtelier `1.39.1`, que corrige a marca exibida durante “Validando seu acesso…”.
+
 ## [0.17.3] - 2026-12-04
 
 - sincroniza ClassAtelier `1.39.0`, agora com validação de licença antes de abrir o editor;
