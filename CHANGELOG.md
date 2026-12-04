@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.16.6] - 2026-12-04
+
+- passa a chamar corretamente a entrada de credencial pessoal do Ecossistema Class, emitida e administrada pelo ClassClavis;
+- esclarece que o ClassAtrium não emite uma segunda credencial e que o término da sessão técnica não altera a credencial permanente do proprietário;
+- sincroniza ClassClavis `0.34.1`.
+
 ## [0.16.5] - 2026-12-04
 
 ### Alterado

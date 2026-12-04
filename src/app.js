@@ -147,11 +147,11 @@ try {
   applications = [];
   document.querySelector("#enter-atrium").disabled = true;
   document.querySelector("#identity-kind").textContent = "ACESSO PROTEGIDO PELO CLASSCLAVIS";
-  document.querySelector("#session-context").textContent = "Informe o código pessoal enviado ao seu e-mail.";
+  document.querySelector("#session-context").textContent = "Informe sua credencial pessoal emitida pelo ClassClavis.";
   document.querySelector("#mode-label").textContent = "Acesso protegido";
   document.querySelectorAll("[data-user-name]").forEach((element) => { element.textContent = "Acesso não identificado"; });
   document.querySelector("#profile-role").textContent = "Sem sessão";
   document.querySelector("#identity-context").textContent = "Nenhuma ferramenta liberada";
   const expired = error?.message === "classclavis_grant_expired";
-  grid.innerHTML = `<p class="empty">${expired ? "Seu acesso temporário expirou. Informe novamente seu código pessoal." : "Acesso necessário. Nenhuma ferramenta é exibida sem autorização válida do ClassClavis."}</p>`;
+  grid.innerHTML = `<p class="empty">${expired ? "A sessão técnica do portal terminou. Informe novamente a mesma credencial pessoal do ClassClavis; a credencial permanente não mudou." : "Acesso necessário. Nenhuma ferramenta é exibida sem autorização válida do ClassClavis."}</p>`;
 }

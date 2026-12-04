@@ -6,7 +6,7 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.16.5
+**Versão:** 0.16.6
 
 Todos os cards com endereço passam pelo corretor de lançamento do ClassClavis. O Atrium não confia no destino renderizado no HTML: solicita ao servidor a URL oficial e uma concessão curta para a aplicação e capacidade licenciadas. Ferramentas publicadas em origem estática ainda precisam validar a concessão ou migrar para uma origem protegida para bloquear completamente o endereço direto.
 
@@ -21,7 +21,7 @@ Todos os cards com endereço passam pelo corretor de lançamento do ClassClavis.
 - arquitetura inicial da integração com ClassClavis;
 - preservação dos créditos e da licença do Ecossistema Class.
 
-Sem uma concessão válida, o portal não exibe nenhuma ferramenta. A pessoa informa o código pessoal recebido e o ClassAtrium recebe do ClassClavis apenas a identidade mínima e o catálogo efetivamente autorizado; o segredo administrativo nunca chega ao navegador.
+Sem uma concessão válida, o portal não exibe nenhuma ferramenta. A pessoa informa a credencial pessoal emitida pelo ClassClavis e o ClassAtrium recebe dele apenas a identidade mínima e o catálogo efetivamente autorizado. O Atrium não emite uma segunda credencial. Para o proprietário, a credencial permanente não muda quando a sessão técnica do portal termina; a mesma credencial pode iniciar outra sessão.
 
 ## Executar localmente
 
