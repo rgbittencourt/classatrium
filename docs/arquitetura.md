@@ -26,4 +26,4 @@ O portal não deve receber textos de anotações, respostas avaliativas ou conte
 
 ## Estado da versão 0.1.0
 
-Esta versão contém apenas a marca oficial e o contrato arquitetural inicial. A interface funcional e a integração com ClassClavis serão desenvolvidas em versões posteriores.
+Desde a versão `0.16.0`, a interface funcional solicita ao ClassClavis um lançamento para cada card. O servidor recalcula a licença, devolve a URL oficial e emite uma concessão curta. Essa proteção do fluxo não substitui a validação dentro de cada ferramenta nem torna privada uma origem pública estática.

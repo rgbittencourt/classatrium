@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.16.0] - 2026-12-03
+
+### Adicionado
+
+- todos os cards com endereço passam pelo corretor de lançamento do ClassClavis;
+- URL oficial e concessão curta são obtidas de `POST /app-launches` somente após nova verificação da licença;
+- aplicação, capacidade e destino deixam de depender do link direto renderizado no HTML.
+
+### Segurança
+
+- aplicação sem licença não recebe URL oficial nem concessão;
+- token curto continua somente no fragmento e deve ser removido pela ferramenta de destino;
+- origens estáticas públicas continuam identificadas como limitação até sua integração ao gateway.
+
 ## [0.15.1] - 2026-12-03
 
 ### Corrigido

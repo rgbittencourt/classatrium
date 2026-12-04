@@ -103,3 +103,20 @@ test("emite concessão mínima para o ClassPuente e a transporta somente no frag
     assert.equal(new URLSearchParams(target.hash.slice(1)).get("clavis"), "https://classclavis.example/api/v1");
   } finally { globalThis.fetch = originalFetch; }
 });
+
+test("solicita ao gateway a URL oficial e a concessão antes de lançar qualquer ferramenta", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url, options) => {
+    assert.equal(url, "https://classclavis.example/api/v1/app-launches");
+    assert.equal(options.headers.Authorization, "Bearer portal-grant");
+    assert.deepEqual(JSON.parse(options.body), { app: "classauthor", capability: "app.launch" });
+    return new Response(JSON.stringify({ allowed: true, app: "classauthor", capability: "app.launch", launchUrl: "https://author.example/", grantToken: "author-grant", gatewayMode: "application-grant" }), { status: 200, headers: { "Content-Type": "application/json" } });
+  };
+  try {
+    const decision = await createClassClavisClient({ apiBase: "https://classclavis.example/api/v1", accessToken: "portal-grant" }).authorizeLaunch("classauthor");
+    const target = new URL(authorizedApplicationUrl(decision.launchUrl, decision.apiBase, decision.grantToken));
+    assert.equal(target.origin, "https://author.example");
+    assert.equal(target.search, "");
+    assert.equal(new URLSearchParams(target.hash.slice(1)).get("grant"), "author-grant");
+  } finally { globalThis.fetch = originalFetch; }
+});

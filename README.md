@@ -6,7 +6,9 @@
 
 O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem Class. Depois de identificar a pessoa, apresentará somente as ferramentas, aulas e recursos autorizados pelo ClassClavis.
 
-**Versão:** 0.15.1
+**Versão:** 0.16.0
+
+Todos os cards com endereço passam pelo corretor de lançamento do ClassClavis. O Atrium não confia no destino renderizado no HTML: solicita ao servidor a URL oficial e uma concessão curta para a aplicação e capacidade licenciadas. Ferramentas publicadas em origem estática ainda precisam validar a concessão ou migrar para uma origem protegida para bloquear completamente o endereço direto.
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC

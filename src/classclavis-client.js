@@ -114,6 +114,19 @@ export function createClassClavisClient({
         throw new Error(decision.reason || decision.error || "classclavis_authorization_denied");
       }
       return { ...decision, apiBase: apiBase.replace(/\/$/, "") };
+    },
+    async authorizeLaunch(app, capability = "app.launch") {
+      if (!apiBase || !accessToken) throw new Error("classclavis_access_required");
+      const response = await fetch(`${apiBase.replace(/\/$/, "")}/app-launches`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ app, capability })
+      });
+      const decision = await response.json().catch(() => ({}));
+      if (!response.ok || !decision.allowed || !decision.grantToken || !decision.launchUrl) {
+        throw new Error(decision.reason || decision.error || "classclavis_launch_denied");
+      }
+      return { ...decision, apiBase: apiBase.replace(/\/$/, "") };
     }
   };
 }

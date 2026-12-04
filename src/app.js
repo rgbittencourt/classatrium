@@ -61,20 +61,20 @@ function render() {
 
 function renderAction(app) {
   if (app.launchUrl && /^https:\/\//.test(app.launchUrl)) {
-    if (app.slug === "classpuente") return `<button class="card-action" type="button" data-authorized-launch="classpuente" data-launch-url="${escapeHtml(app.launchUrl)}">Abrir ferramenta ↗</button>`;
-    return `<a class="card-action" href="${escapeHtml(app.launchUrl)}" target="_blank" rel="noreferrer">Abrir ferramenta ↗</a>`;
+    const capability = app.slug === "classpuente" ? "activity.configure" : app.slug === "classatrium" ? "portal.read" : "app.launch";
+    return `<button class="card-action" type="button" data-authorized-launch="${escapeHtml(app.slug)}" data-launch-capability="${capability}">Abrir ferramenta ↗</button>`;
   }
   return `<span class="card-action">${app.status === "available" ? "Acesso autorizado" : "Acesso piloto"}</span>`;
 }
 
 grid.addEventListener("click", async (event) => {
-  const trigger = event.target.closest("[data-authorized-launch='classpuente']");
+  const trigger = event.target.closest("[data-authorized-launch]");
   if (!trigger) return;
   trigger.disabled = true;
   const popup = globalThis.open("about:blank", "_blank");
   try {
-    const decision = await createClassClavisClient().authorizeApplication("classpuente", "activity.configure");
-    const target = authorizedApplicationUrl(trigger.dataset.launchUrl, decision.apiBase, decision.grantToken);
+    const decision = await createClassClavisClient().authorizeLaunch(trigger.dataset.authorizedLaunch, trigger.dataset.launchCapability || "app.launch");
+    const target = authorizedApplicationUrl(decision.launchUrl, decision.apiBase, decision.grantToken);
     if (popup) { popup.opener = null; popup.location.replace(target); }
     else globalThis.location.href = target;
   } catch {
