@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.16.4] - 2026-12-04
+
+### Alterado
+
+- sincroniza ClassClavis `0.33.0` e ClassAcervo `1.8.0`;
+- lança o ClassAcervo pela nova sessão de aplicação protegida;
+- mantém os sites públicos das aulas fora da área administrativa.
+- esclarece no manual que a sessão do portal dura dez minutos sem reduzir a validade do código pessoal ou da licença.
+
 ## [0.16.3] - 2026-12-04
 
 ### Alterado
