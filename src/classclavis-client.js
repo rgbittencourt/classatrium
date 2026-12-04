@@ -21,9 +21,21 @@ export function connectionExpiresAt(grant) {
   return Number.isFinite(value) ? new Date(value) : null;
 }
 
-export function clearClassClavisConnection(storage = globalThis.sessionStorage) {
-  storage?.removeItem(API_KEY);
-  storage?.removeItem(GRANT_KEY);
+function storedConnection() {
+  const persistent = globalThis.localStorage;
+  const temporary = globalThis.sessionStorage;
+  return {
+    apiBase: persistent?.getItem(API_KEY) || temporary?.getItem(API_KEY) || "",
+    accessToken: persistent?.getItem(GRANT_KEY) || temporary?.getItem(GRANT_KEY) || ""
+  };
+}
+
+export function clearClassClavisConnection(storage) {
+  const targets = storage ? [storage] : [globalThis.localStorage, globalThis.sessionStorage];
+  targets.forEach((target) => {
+    target?.removeItem(API_KEY);
+    target?.removeItem(GRANT_KEY);
+  });
 }
 
 export async function connectWithAccessCode(accessCode, {
@@ -40,8 +52,10 @@ export async function connectWithAccessCode(accessCode, {
     throw new Error(data.error || "classclavis_access_denied");
   }
   const session = await response.json();
-  storage.setItem(API_KEY, String(session.apiBase || apiBase).replace(/\/$/, ""));
-  storage.setItem(GRANT_KEY, session.accessToken);
+  const target = session.permanent ? (globalThis.localStorage || storage) : storage;
+  clearClassClavisConnection();
+  target.setItem(API_KEY, String(session.apiBase || apiBase).replace(/\/$/, ""));
+  target.setItem(GRANT_KEY, session.accessToken);
   return session;
 }
 
@@ -54,16 +68,18 @@ export function importClassClavisConnection(location = globalThis.location, stor
   const parsed = new URL(apiBase);
   const localHttp = parsed.protocol === "http:" && ["127.0.0.1", "localhost"].includes(parsed.hostname);
   if (parsed.protocol !== "https:" && !localHttp) throw new Error("invalid_classclavis_url");
-  storage.setItem(API_KEY, parsed.href.replace(/\/$/, ""));
-  storage.setItem(GRANT_KEY, grant);
+  const target = grantPayload(grant)?.permanent ? (globalThis.localStorage || storage) : storage;
+  clearClassClavisConnection();
+  target.setItem(API_KEY, parsed.href.replace(/\/$/, ""));
+  target.setItem(GRANT_KEY, grant);
   browserHistory?.replaceState(null, "", `${location.pathname}${location.search}`);
   return true;
 }
 
 export function createClassClavisClient({
-  apiBase = globalThis.sessionStorage?.getItem(API_KEY) || "",
-  accessToken = globalThis.sessionStorage?.getItem(GRANT_KEY) || "",
-  storage = globalThis.sessionStorage,
+  apiBase = storedConnection().apiBase,
+  accessToken = storedConnection().accessToken,
+  storage = grantPayload(accessToken)?.permanent ? globalThis.localStorage : globalThis.sessionStorage,
   fixtureUrl = "./data/apps.json"
 } = {}) {
   return {
@@ -89,6 +105,7 @@ export function createClassClavisClient({
         return {
           ...portal,
           connectionExpiresAt: expiresAt.toISOString(),
+          connectionPermanent: Boolean(grantPayload(accessToken)?.permanent),
           applications: portal.applications.map((app) => {
             const catalogEntry = details.get(app.slug) || {};
             return {

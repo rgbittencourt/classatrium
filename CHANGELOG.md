@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.17.0] - 2026-12-04
+
+- mantém permanentemente no navegador a sessão do único proprietário, sem guardar o texto da credencial humana;
+- mostra “Proprietário · acesso global permanente”, sem horário de encerramento;
+- conserva sessões temporárias e prazos de licença para todas as demais pessoas.
+
 ## [0.16.9] - 2026-12-04
 
 - corrige a identificação visual da validade: a credencial do proprietário é permanente; somente a sessão técnica da aba possui horário de encerramento.
