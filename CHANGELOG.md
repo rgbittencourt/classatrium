@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.16.9] - 2026-12-04
+
+- corrige a identificação visual da validade: a credencial do proprietário é permanente; somente a sessão técnica da aba possui horário de encerramento.
+
 ## [0.16.8] - 2026-12-04
 
 - sincroniza o catálogo com ClassClavis `0.35.0`, que troca a concessão do card por uma sessão administrativa do proprietário sem solicitar outra chave.

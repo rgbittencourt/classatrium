@@ -99,7 +99,7 @@ function renderIdentity(portal) {
   const disconnect = document.querySelector("#disconnect-clavis");
   document.querySelector("#user-access-form").classList.toggle("hidden", live);
   if (live && portal.connectionExpiresAt) {
-    sessionContext.textContent = `Acesso temporário até ${new Date(portal.connectionExpiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
+    sessionContext.textContent = `Credencial permanente · sessão desta aba até ${new Date(portal.connectionExpiresAt).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}`;
     disconnect.classList.remove("hidden");
   }
 }
