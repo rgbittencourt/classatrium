@@ -149,11 +149,11 @@ test("catálogo do ClassClavis prevalece sobre a cópia visual local", async () 
       return new Response(JSON.stringify([{ slug: "classatelier", version: "1.39.1", launchUrl: "https://antigo.example/", icon: "./icone.svg", subtitle: "editor" }]), { status: 200 });
     }
     assert.equal(url, "https://classclavis.example/api/v1/me/apps");
-    return new Response(JSON.stringify({ applications: [{ slug: "classatelier", version: "1.40.1", launchUrl: "https://atual.example/", status: "active" }] }), { status: 200 });
+    return new Response(JSON.stringify({ applications: [{ slug: "classatelier", version: "1.40.2", launchUrl: "https://atual.example/", status: "active" }] }), { status: 200 });
   };
   try {
     const portal = await createClassClavisClient({ apiBase: "https://classclavis.example/api/v1", accessToken: grant }).getPortal();
-    assert.equal(portal.applications[0].version, "1.40.1");
+    assert.equal(portal.applications[0].version, "1.40.2");
     assert.equal(portal.applications[0].launchUrl, "https://atual.example/");
     assert.equal(portal.applications[0].icon, "./icone.svg");
     assert.equal(portal.applications[0].subtitle, "editor");

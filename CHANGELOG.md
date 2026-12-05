@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.18.1] - 2026-12-05
+
+- sincroniza a cópia local de contingência com as portarias padronizadas de ClassAtelier `1.40.2`, ClassAcervo `1.9.1` e ClassPuente `0.12.1`;
+- o catálogo remoto do ClassClavis continua sendo a fonte oficial exibida nos cards.
+
 ## [0.18.0] - 2026-12-04
 
 - torna o catálogo devolvido pelo ClassClavis a fonte oficial das versões, endereços e estados exibidos nos cards;
