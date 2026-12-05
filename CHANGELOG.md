@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.18.2] - 2026-12-05
+
+- sincroniza o catálogo de contingência com ClassAuthor `1.25.2`;
+- registra o redesenho do ClassAuthor como interface principal de produção, sem identificação de teste;
+- preserva o catálogo remoto do ClassClavis como fonte oficial dos cards.
+
 ## [0.18.1] - 2026-12-05
 
 - sincroniza a cópia local de contingência com as portarias padronizadas de ClassAtelier `1.40.2`, ClassAcervo `1.9.1` e ClassPuente `0.12.1`;
