@@ -8,7 +8,7 @@ O ClassAtrium será o portal de entrada do Ecossistema Digital de Aprendizagem C
 
 **Versão:** 0.18.1
 
-Todos os cards com endereço passam pelo corretor de lançamento do ClassClavis. O Atrium não confia no destino renderizado no HTML: solicita ao servidor a URL oficial e uma concessão curta para a aplicação e capacidade licenciadas. Ferramentas publicadas em origem estática ainda precisam validar a concessão ou migrar para uma origem protegida para bloquear completamente o endereço direto.
+Todos os cards com endereço passam pelo corretor de lançamento do ClassClavis. O Atrium não confia no destino renderizado no HTML: solicita ao servidor a URL oficial e uma concessão curta para a aplicação e capacidade licenciadas. ClassAuthor, ClassAtelier, ClassAcervo e ClassPuente já validam essa concessão e mostram somente a portaria quando alguém usa o endereço direto.
 
 **Estado:** portal navegável de homologação
 **Responsável:** Prof. Rogério Bittencourt · INOVALAB — IFSC
@@ -21,7 +21,7 @@ Todos os cards com endereço passam pelo corretor de lançamento do ClassClavis.
 - arquitetura inicial da integração com ClassClavis;
 - preservação dos créditos e da licença do Ecossistema Class.
 
-Sem uma concessão válida, o portal não exibe nenhuma ferramenta. A pessoa informa a credencial pessoal emitida pelo ClassClavis e o ClassAtrium recebe dele apenas a identidade mínima e o catálogo efetivamente autorizado. O Atrium não emite uma segunda credencial. Para o proprietário, a credencial permanente não muda quando a sessão técnica do portal termina; a mesma credencial pode iniciar outra sessão.
+Sem uma concessão válida, o portal não exibe nenhuma ferramenta. A pessoa informa a credencial pessoal emitida pelo ClassClavis e o ClassAtrium recebe dele apenas a identidade mínima e o catálogo efetivamente autorizado. O Atrium não emite uma segunda credencial. Para o proprietário, tanto a credencial quanto a sessão técnica do portal são permanentes; para as demais pessoas, a sessão do portal é temporária.
 
 ## Executar localmente
 
@@ -39,11 +39,9 @@ O cliente em [`src/classclavis-client.js`](src/classclavis-client.js) define a f
 3. copie o código pessoal exibido uma única vez;
 4. abra o ClassAtrium e valide esse código na capa.
 
-O ClassClavis troca o código por uma concessão exclusiva para o portal, válida por dez
-minutos. A conexão permanece somente em `sessionStorage`. O token administrativo nunca
-chega ao ClassAtrium e nenhuma credencial é gravada no repositório ou em armazenamento persistente.
+O ClassClavis troca o código por uma concessão exclusiva para o portal. Para o proprietário, a sessão é permanente e fica em `localStorage`; para as demais pessoas, vale dez minutos e fica somente em `sessionStorage`. O token administrativo nunca chega ao ClassAtrium e nenhuma credencial humana é gravada no repositório ou no navegador.
 
-Esses dez minutos pertencem à sessão técnica do portal, e não à licença nem ao código pessoal. Quando terminam, o catálogo é bloqueado e a pessoa se identifica novamente. O código permanente do proprietário continua válido e pode gerar uma nova sessão; códigos das demais pessoas respeitam a data definida no ClassClavis. A tabela canônica de tempos está no manual [Prazos, validades e janelas de segurança](https://github.com/rgbittencourt/classclavis/blob/main/docs/PRAZOS-E-VALIDADES.md).
+Os dez minutos pertencem somente à sessão técnica das demais pessoas, não à licença nem ao código pessoal. Quando terminam, o catálogo é bloqueado e a pessoa se identifica novamente. A sessão do proprietário não termina automaticamente. Códigos das demais pessoas respeitam a data definida no ClassClavis. A tabela canônica de tempos está no manual [Prazos, validades e janelas de segurança](https://github.com/rgbittencourt/classclavis/blob/main/docs/PRAZOS-E-VALIDADES.md).
 
 Ao abrir o ClassPuente, o Atrium solicita ao ClassClavis uma concessão adicional de cinco minutos, limitada ao público `classpuente` e à capacidade `activity.configure`. Ela é enviada somente no fragmento, removida imediatamente pelo ClassPuente e não acompanha o endereço do Moodle.
 
