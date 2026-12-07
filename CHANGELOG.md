@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.18.3] - 2026-12-06
+
+- apresenta ClassAuthor `2.0.0` no catálogo de contingência;
+- registra a nova geração da interface sem alterar o endereço, a licença ou o fluxo de abertura;
+- mantém o catálogo remoto do ClassClavis como fonte oficial dos cards.
+
 ## [0.18.2] - 2026-12-05
 
 - sincroniza o catálogo de contingência com ClassAuthor `1.25.2`;
