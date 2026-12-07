@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.20.0] - 2026-12-07
+
+- adiciona o ClassTilpass `0.15.0` ao catálogo e ao fluxo de abertura licenciada;
+- inclui a marca oficial do aplicativo e o endereço de homologação protegido;
+- recebe versão e estado atualizados automaticamente pelo ClassClavis `0.40.0`.
+
 ## [0.19.0] - 2026-12-06
 
 - atualiza automaticamente as versões de todos os cards na abertura e a cada cinco minutos;
