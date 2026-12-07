@@ -8,6 +8,7 @@ const search = document.querySelector("#tool-search");
 let applications = [];
 let selectedFilter = "all";
 let authorized = false;
+const VERSION_REFRESH_MS = 5 * 60 * 1000;
 
 const cover = document.querySelector(".hero");
 const toolsView = document.querySelector("#atrium-tools");
@@ -52,7 +53,7 @@ function render() {
       <div>
         <div class="tool-card__top"><div class="tool-identity"><img class="tool-identity__icon" src="${escapeHtml(app.icon)}" alt=""><span class="tool-identity__copy"><strong><b>Class</b><i>${escapeHtml(app.name.replace(/^Class/, ""))}</i></strong><small>${escapeHtml(app.subtitle)}</small></span></div><span class="status ${escapeHtml(app.status)}">${escapeHtml(statusLabels[app.status] || app.status)}</span></div>
         <p>${escapeHtml(app.description)}</p>
-        <div class="tool-card__resources"><span class="app-version" title="Versão semântica">v${escapeHtml(app.version)}</span>${app.manualUrl ? `<a class="manual-link" href="${escapeHtml(app.manualUrl)}" target="_blank" rel="noreferrer">Manual ↗</a>` : `<span class="manual-link is-pending">Manual em preparação</span>`}</div>
+        <div class="tool-card__resources"><span class="app-version" title="${app.versionAutomatic ? "Versão consultada automaticamente na aplicação" : "Última versão conhecida no catálogo"}">v${escapeHtml(app.version)}</span>${app.manualUrl ? `<a class="manual-link" href="${escapeHtml(app.manualUrl)}" target="_blank" rel="noreferrer">Manual ↗</a>` : `<span class="manual-link is-pending">Manual em preparação</span>`}</div>
       </div>
       <div class="tool-card__footer"><span class="category">${escapeHtml(categoryLabels[app.category] || app.category)}</span>${renderAction(app)}</div>
     </article>`).join("");
@@ -138,6 +139,19 @@ document.querySelectorAll("#filters button").forEach((button) => button.addEvent
   render();
 }));
 search.addEventListener("input", render);
+
+async function refreshApplicationVersions() {
+  if (!authorized) return;
+  try {
+    const portal = await createClassClavisClient().getPortal();
+    applications = portal.applications;
+    render();
+  } catch {
+    // Mantém os cards atuais; o controle de sessão continua no fluxo principal.
+  }
+}
+
+globalThis.setInterval(refreshApplicationVersions, VERSION_REFRESH_MS);
 
 try {
   importClassClavisConnection();

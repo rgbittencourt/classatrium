@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.19.0] - 2026-12-06
+
+- atualiza automaticamente as versões de todos os cards na abertura e a cada cinco minutos;
+- exibe a versão publicada pela própria aplicação, recebida do ClassClavis;
+- preserva a última versão conhecida quando uma fonte estiver temporariamente indisponível.
+
 ## [0.18.3] - 2026-12-06
 
 - apresenta ClassAuthor `2.0.0` no catálogo de contingência;
