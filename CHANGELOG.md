@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.20.1] - 2026-12-07
+
+- atualiza as versões dos cards a cada minuto enquanto o ClassAtrium permanece aberto;
+- sincroniza o catálogo de contingência do ClassTilpass com a versão `0.15.3`;
+- reduz o atraso visual depois da publicação de uma nova versão de qualquer aplicativo.
+
 ## [0.20.0] - 2026-12-07
 
 - adiciona o ClassTilpass `0.15.0` ao catálogo e ao fluxo de abertura licenciada;

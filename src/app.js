@@ -8,7 +8,7 @@ const search = document.querySelector("#tool-search");
 let applications = [];
 let selectedFilter = "all";
 let authorized = false;
-const VERSION_REFRESH_MS = 5 * 60 * 1000;
+const VERSION_REFRESH_MS = 60 * 1000;
 
 const cover = document.querySelector(".hero");
 const toolsView = document.querySelector("#atrium-tools");
